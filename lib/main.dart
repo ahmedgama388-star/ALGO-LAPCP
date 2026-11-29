@@ -31,7 +31,7 @@ class App extends StatelessWidget {
           scaffoldBackgroundColor: navy,
           colorScheme: const ColorScheme.dark(
               primary: cyan, secondary: gold, surface: panel),
-          cardTheme: CardTheme(
+          cardTheme: CardThemeData(
               color: panel,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
