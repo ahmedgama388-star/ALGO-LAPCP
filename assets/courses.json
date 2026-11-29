@@ -1,0 +1,1171 @@
+[
+ {
+  "id": "c1",
+  "title": "What is an algorithm?",
+  "icon": "lightbulb",
+  "summary": "Think in steps before you code.",
+  "lessons": [
+   {
+    "title": "Definition",
+    "body": "An algorithm is a finite, ordered sequence of unambiguous instructions that solves a problem. Every algorithm takes inputs, produces outputs, and must end after a finite number of steps.",
+    "code": ""
+   },
+   {
+    "title": "Good algorithm checklist",
+    "body": "A good algorithm is: finite (it stops), precise (each step has one meaning), effective (each step is doable) and general (it solves a family of problems, not one case).",
+    "code": ""
+   },
+   {
+    "title": "Structure of pseudocode",
+    "body": "Pseudocode is the language used to write algorithms before choosing a programming language. Every algorithm has a name, a declaration part and a body between Begin and End.",
+    "code": "Algorithm Hello\nBegin\n  Write(\"Hello, world\")\nEnd"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "An algorithm may run forever and still be correct.",
+    "answer": false,
+    "why": "An algorithm must be finite: it has to stop."
+   },
+   {
+    "type": "mcq",
+    "q": "Which keyword opens the body of an algorithm?",
+    "options": [
+     "Var",
+     "Begin",
+     "End",
+     "Write"
+    ],
+    "answer": 1,
+    "why": "The body starts with Begin and finishes with End."
+   },
+   {
+    "type": "tf",
+    "q": "Pseudocode depends on one specific programming language.",
+    "answer": false,
+    "why": "Pseudocode is language-independent."
+   },
+   {
+    "type": "mcq",
+    "q": "Which is NOT a property of a good algorithm?",
+    "options": [
+     "Finite",
+     "Precise",
+     "Ambiguous",
+     "Effective"
+    ],
+    "answer": 2,
+    "why": "Each instruction must be unambiguous."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: How many times does this print?\nBegin\n  Write(\"A\")\n  Write(\"B\")\n  Write(\"A\")\nEnd\nType the number of times the letter A is printed.",
+    "answer": [
+     "2"
+    ],
+    "why": "A is written on lines 1 and 3, so 2 times."
+   }
+  ],
+  "module": "Algorithms"
+ },
+ {
+  "id": "c2",
+  "title": "Variables, types and I/O",
+  "icon": "data",
+  "summary": "Store, read and display data.",
+  "lessons": [
+   {
+    "title": "Variables",
+    "body": "A variable is a named memory box that holds a value. You declare it with a name and a type in the Var section, then assign values with the arrow symbol.",
+    "code": "Var age : Integer\nBegin\n  age <- 19\nEnd"
+   },
+   {
+    "title": "Basic types",
+    "body": "Integer holds whole numbers, Real holds decimals, Character holds one symbol, String holds text, Boolean holds True or False.",
+    "code": "Var x : Real\n    ok : Boolean\n    name : String"
+   },
+   {
+    "title": "Reading and writing",
+    "body": "Read(x) asks the user for a value and stores it in x. Write(x) displays the value of x. Operators: + - * / for arithmetic, DIV and MOD for integer quotient and remainder.",
+    "code": "Read(a)\nRead(b)\nWrite(a + b)\nWrite(a MOD b)"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which type stores True or False?",
+    "options": [
+     "Integer",
+     "Real",
+     "Boolean",
+     "String"
+    ],
+    "answer": 2,
+    "why": "Boolean values are True or False."
+   },
+   {
+    "type": "tf",
+    "q": "The instruction x <- 5 compares x with 5.",
+    "answer": false,
+    "why": "The arrow assigns a value; it does not compare."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: What does 17 MOD 5 give?",
+    "answer": [
+     "2"
+    ],
+    "why": "17 = 3 x 5 + 2, so the remainder is 2."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: What does 17 DIV 5 give?",
+    "answer": [
+     "3"
+    ],
+    "why": "DIV is the integer quotient: 17 DIV 5 = 3."
+   },
+   {
+    "type": "mcq",
+    "q": "Which instruction displays a value?",
+    "options": [
+     "Read",
+     "Write",
+     "Var",
+     "Begin"
+    ],
+    "answer": 1,
+    "why": "Write displays, Read gets input."
+   }
+  ],
+  "module": "Algorithms"
+ },
+ {
+  "id": "c3",
+  "title": "Conditional structures",
+  "icon": "branch",
+  "summary": "Make your algorithm choose.",
+  "lessons": [
+   {
+    "title": "Simple condition",
+    "body": "If the condition is True, the block runs. Otherwise it is skipped.",
+    "code": "If (x > 0) Then\n  Write(\"positive\")\nEndIf"
+   },
+   {
+    "title": "Alternative",
+    "body": "Use Else to run another block when the condition is False. Exactly one of the two blocks runs.",
+    "code": "If (n MOD 2 = 0) Then\n  Write(\"even\")\nElse\n  Write(\"odd\")\nEndIf"
+   },
+   {
+    "title": "Multiple choice and logic",
+    "body": "Combine conditions with AND, OR, NOT. Use Case...Of when one variable has many possible values. Careful: = compares, <- assigns.",
+    "code": "If (a > 0) AND (b > 0) Then\n  Write(\"both positive\")\nEndIf"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "In If...Then...Else, both blocks can run in the same execution.",
+    "answer": false,
+    "why": "Exactly one block runs."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: x = 8. What is printed?\nIf (x MOD 2 = 0) Then Write(\"E\") Else Write(\"O\")\nType the letter.",
+    "answer": [
+     "E"
+    ],
+    "why": "8 MOD 2 = 0, so the condition is True."
+   },
+   {
+    "type": "mcq",
+    "q": "(5 > 3) AND (2 > 4) evaluates to:",
+    "options": [
+     "True",
+     "False",
+     "5",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "AND needs both sides True; 2 > 4 is False."
+   },
+   {
+    "type": "mcq",
+    "q": "Which structure fits a variable with many fixed values (1 to 7 for days)?",
+    "options": [
+     "Case...Of",
+     "While",
+     "Read",
+     "Var"
+    ],
+    "answer": 0,
+    "why": "Case...Of selects between many values."
+   },
+   {
+    "type": "tf",
+    "q": "(5 > 3) OR (2 > 4) is True.",
+    "answer": true,
+    "why": "OR needs only one side True."
+   }
+  ],
+  "module": "Algorithms"
+ },
+ {
+  "id": "c4",
+  "title": "Loops",
+  "icon": "loop",
+  "summary": "Repeat work without repeating code.",
+  "lessons": [
+   {
+    "title": "For loop",
+    "body": "Use For when you know how many times to repeat. The counter goes from start to end automatically.",
+    "code": "For i <- 1 To 5 Do\n  Write(i)\nEndFor"
+   },
+   {
+    "title": "While loop",
+    "body": "While tests the condition before each turn and may run zero times. Make sure something inside the loop changes the condition, or it never ends.",
+    "code": "s <- 0\nWhile (s < 10) Do\n  s <- s + 3\nEndWhile"
+   },
+   {
+    "title": "Repeat loop",
+    "body": "Repeat...Until tests after the turn, so it runs at least once. It stops when the condition becomes True.",
+    "code": "Repeat\n  Read(n)\nUntil (n > 0)"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which loop always runs at least once?",
+    "options": [
+     "For",
+     "While",
+     "Repeat...Until",
+     "None"
+    ],
+    "answer": 2,
+    "why": "Repeat tests its condition at the end."
+   },
+   {
+    "type": "tf",
+    "q": "A While loop whose condition never becomes False is an infinite loop.",
+    "answer": true,
+    "why": "That is exactly an infinite loop."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: What is the final value of s?\ns <- 0\nFor i <- 1 To 4 Do\n  s <- s + i\nEndFor",
+    "answer": [
+     "10"
+    ],
+    "why": "1 + 2 + 3 + 4 = 10."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: How many times does the loop body run?\ns <- 0\nWhile (s < 10) Do\n  s <- s + 3\nEndWhile",
+    "answer": [
+     "4"
+    ],
+    "why": "s goes 0, 3, 6, 9, 12: the body runs 4 times."
+   },
+   {
+    "type": "mcq",
+    "q": "You must repeat exactly 100 times. Best choice?",
+    "options": [
+     "For",
+     "Case",
+     "If",
+     "Read"
+    ],
+    "answer": 0,
+    "why": "For fits a known number of repetitions."
+   }
+  ],
+  "module": "Algorithms"
+ },
+ {
+  "id": "c5",
+  "title": "Arrays",
+  "icon": "grid",
+  "summary": "Handle many values with one name.",
+  "lessons": [
+   {
+    "title": "Declaring arrays",
+    "body": "An array stores several values of the same type under one name. Each value is reached by its index. In this course the first index is 1.",
+    "code": "Var T : Array[1..5] of Integer"
+   },
+   {
+    "title": "Traversal",
+    "body": "Use a For loop to read, write or process every cell.",
+    "code": "For i <- 1 To 5 Do\n  Read(T[i])\nEndFor"
+   },
+   {
+    "title": "Classic patterns",
+    "body": "Sum: add every cell. Maximum: keep the best value seen so far, starting with T[1]. Search: stop when the value is found.",
+    "code": "max <- T[1]\nFor i <- 2 To 5 Do\n  If (T[i] > max) Then max <- T[i]\nEndFor"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "All cells of an array have the same type.",
+    "answer": true,
+    "why": "An array is homogeneous."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: T = [4, 9, 2, 7, 5]. What is the maximum found by the pattern above?",
+    "answer": [
+     "9"
+    ],
+    "why": "9 is the largest value."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: T = [4, 9, 2, 7, 5]. What is the sum of all cells?",
+    "answer": [
+     "27"
+    ],
+    "why": "4 + 9 + 2 + 7 + 5 = 27."
+   },
+   {
+    "type": "mcq",
+    "q": "With Array[1..5], which index is invalid?",
+    "options": [
+     "1",
+     "3",
+     "5",
+     "6"
+    ],
+    "answer": 3,
+    "why": "Valid indexes are 1 to 5."
+   },
+   {
+    "type": "mcq",
+    "q": "Which loop is natural to traverse an array?",
+    "options": [
+     "For",
+     "Case",
+     "Var",
+     "Write"
+    ],
+    "answer": 0,
+    "why": "The size is known, so For fits."
+   }
+  ],
+  "module": "Algorithms"
+ },
+ {
+  "id": "c6",
+  "module": "Algorithms",
+  "title": "Functions and procedures",
+  "icon": "func",
+  "summary": "Split a problem into reusable pieces.",
+  "lessons": [
+   {
+    "title": "Why use them",
+    "body": "A function or procedure is a named block you write once and call many times. It makes algorithms shorter, easier to test and easier to read.",
+    "code": ""
+   },
+   {
+    "title": "Functions",
+    "body": "A function receives parameters and returns exactly one value with Return.",
+    "code": "Function Square(x : Integer) : Integer\nBegin\n  Return x * x\nEnd\n\nWrite(Square(4))   // 16"
+   },
+   {
+    "title": "Procedures",
+    "body": "A procedure does a job but returns no value. A parameter passed by reference (Var) lets the procedure modify the caller variable.",
+    "code": "Procedure Swap(Var a, b : Integer)\nVar t : Integer\nBegin\n  t <- a\n  a <- b\n  b <- t\nEnd"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "A function returns a value.",
+    "answer": true,
+    "why": "That is the difference with a procedure."
+   },
+   {
+    "type": "mcq",
+    "q": "Which one does NOT return a value?",
+    "options": [
+     "Function",
+     "Procedure",
+     "Both",
+     "Neither"
+    ],
+    "answer": 1,
+    "why": "A procedure performs actions only."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: Function Double(x) returns 2*x. What is Double(Double(3))?",
+    "answer": [
+     "12"
+    ],
+    "why": "Double(3)=6, Double(6)=12."
+   },
+   {
+    "type": "mcq",
+    "q": "A parameter passed by reference allows the procedure to:",
+    "options": [
+     "Read only",
+     "Modify the caller variable",
+     "Return two functions",
+     "Skip the call"
+    ],
+    "answer": 1,
+    "why": "By reference shares the real variable."
+   }
+  ]
+ },
+ {
+  "id": "p1",
+  "module": "Programming languages",
+  "title": "C language",
+  "icon": "code",
+  "summary": "Your first compiled language.",
+  "lessons": [
+   {
+    "title": "Structure of a C program",
+    "body": "Every C program starts in main. Lines end with a semicolon, blocks use braces, and C is case-sensitive. Include stdio.h to use printf and scanf.",
+    "code": "#include <stdio.h>\nint main() {\n  printf(\"Hello\\n\");\n  return 0;\n}"
+   },
+   {
+    "title": "Variables and input/output",
+    "body": "Types: int, float, char. Format codes: %d for int, %f for float, %c for char. scanf needs the address of the variable, written with &.",
+    "code": "int a;\nscanf(\"%d\", &a);\nprintf(\"Double = %d\\n\", a * 2);"
+   },
+   {
+    "title": "Conditions and loops",
+    "body": "The same ideas as algorithms, with C syntax: if/else, for, while. Conditions go in parentheses and blocks in braces.",
+    "code": "for (int i = 1; i <= 5; i++) {\n  if (i % 2 == 0) printf(\"%d \", i);\n}"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "Every simple C statement ends with a semicolon.",
+    "answer": true,
+    "why": "Yes: a missing semicolon is a classic compile error."
+   },
+   {
+    "type": "mcq",
+    "q": "Format code for an int in printf is:",
+    "options": [
+     "%f",
+     "%c",
+     "%d",
+     "%s"
+    ],
+    "answer": 2,
+    "why": "%d prints an int."
+   },
+   {
+    "type": "mcq",
+    "q": "In scanf(\"%d\", &a), the & means:",
+    "options": [
+     "Logical AND",
+     "Address of a",
+     "Pointer to main",
+     "Comment"
+    ],
+    "answer": 1,
+    "why": "scanf stores the value at the address of a."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: int x = 7 / 2; printf(\"%d\", x); prints?",
+    "answer": [
+     "3"
+    ],
+    "why": "Integer division gives 3."
+   },
+   {
+    "type": "tf",
+    "q": "In C, Main and main are the same name.",
+    "answer": false,
+    "why": "C is case-sensitive."
+   }
+  ]
+ },
+ {
+  "id": "p2",
+  "module": "Programming languages",
+  "title": "C++ language",
+  "icon": "code",
+  "summary": "C plus objects and a friendlier I/O.",
+  "lessons": [
+   {
+    "title": "Hello C++",
+    "body": "C++ uses streams: cout to display and cin to read. Include iostream and use the std namespace.",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n  int a;\n  cin >> a;\n  cout << a * 2 << endl;\n  return 0;\n}"
+   },
+   {
+    "title": "What C++ adds to C",
+    "body": "C++ keeps C and adds: bool, string, references, function overloading, and classes. cin and cout need no format codes and no &.",
+    "code": ""
+   },
+   {
+    "title": "Classes and objects",
+    "body": "A class groups data and the functions that work on it. An object is one instance of a class.",
+    "code": "class Student {\n public:\n  string name;\n  void hello() { cout << name; }\n};\nStudent s;\ns.name = \"Amine\";\ns.hello();"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which object displays output in C++?",
+    "options": [
+     "printf",
+     "cout",
+     "cin",
+     "echo"
+    ],
+    "answer": 1,
+    "why": "cout writes to the console."
+   },
+   {
+    "type": "tf",
+    "q": "C++ adds classes and objects to C.",
+    "answer": true,
+    "why": "Object-oriented programming is the main addition."
+   },
+   {
+    "type": "mcq",
+    "q": "Which header gives cin and cout?",
+    "options": [
+     "stdio.h",
+     "iostream",
+     "string.h",
+     "math.h"
+    ],
+    "answer": 1,
+    "why": "iostream provides the streams."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: int a = 5; cout << a + 1; prints?",
+    "answer": [
+     "6"
+    ],
+    "why": "5 + 1 = 6."
+   },
+   {
+    "type": "tf",
+    "q": "cin needs & before the variable, like scanf.",
+    "answer": false,
+    "why": "cin >> a works without &."
+   }
+  ]
+ },
+ {
+  "id": "p3",
+  "module": "Programming languages",
+  "title": "Python",
+  "icon": "code",
+  "summary": "Short, readable code for data and scripts.",
+  "lessons": [
+   {
+    "title": "Syntax",
+    "body": "Python uses indentation instead of braces, has no semicolons, and does not need type declarations: the type comes from the value.",
+    "code": "x = 10\nif x > 5:\n    print(\"big\")"
+   },
+   {
+    "title": "Input and output",
+    "body": "print displays values. input always returns a string, so convert it with int() or float().",
+    "code": "n = int(input(\"n = \"))\nprint(n * 2)"
+   },
+   {
+    "title": "Loops and lists",
+    "body": "range(1, n + 1) gives 1 to n. A list holds many values and len() gives its size.",
+    "code": "t = [4, 9, 2]\nfor v in t:\n    print(v)\nprint(len(t))   # 3"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Python marks code blocks with:",
+    "options": [
+     "Braces",
+     "Indentation",
+     "Semicolons",
+     "begin/end"
+    ],
+    "answer": 1,
+    "why": "Consistent indentation is required."
+   },
+   {
+    "type": "tf",
+    "q": "input() returns a string.",
+    "answer": true,
+    "why": "Convert it with int() for numbers."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: how many values does range(1, 4) produce?",
+    "answer": [
+     "3"
+    ],
+    "why": "1, 2 and 3."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: len([4, 9, 2]) equals?",
+    "answer": [
+     "3"
+    ],
+    "why": "The list has 3 elements."
+   },
+   {
+    "type": "tf",
+    "q": "Python needs you to declare a variable type before using it.",
+    "answer": false,
+    "why": "Types are dynamic."
+   }
+  ]
+ },
+ {
+  "id": "s1",
+  "module": "Statistics & probability",
+  "title": "Generalities and basic notions",
+  "icon": "chart",
+  "summary": "Population, sample and types of variables.",
+  "lessons": [
+   {
+    "title": "Vocabulary",
+    "body": "The population is the whole set studied, an individual is one element, and a sample is a subset used to learn about the population. Descriptive statistics summarise data; inferential statistics draw conclusions about a population from a sample.",
+    "code": ""
+   },
+   {
+    "title": "Types of variables",
+    "body": "Qualitative: nominal (eye colour) or ordinal (ranking, satisfaction level). Quantitative: discrete (counts, like children per family) or continuous (any value in an interval, like height).",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "A subset of the population that is actually studied is a:",
+    "options": [
+     "Sample",
+     "Variable",
+     "Mode",
+     "Class"
+    ],
+    "answer": 0,
+    "why": "That is the definition of a sample."
+   },
+   {
+    "type": "tf",
+    "q": "Number of children per family is a continuous variable.",
+    "answer": false,
+    "why": "It is a count, so discrete."
+   },
+   {
+    "type": "tf",
+    "q": "Height is a continuous variable.",
+    "answer": true,
+    "why": "It can take any value in an interval."
+   },
+   {
+    "type": "mcq",
+    "q": "Finishing position in a race (1st, 2nd, 3rd) is:",
+    "options": [
+     "Quantitative continuous",
+     "Qualitative ordinal",
+     "Qualitative nominal",
+     "Quantitative discrete"
+    ],
+    "answer": 1,
+    "why": "Ordered categories are ordinal."
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "module": "Statistics & probability",
+  "title": "Data representation",
+  "icon": "chart",
+  "summary": "Frequency tables and charts.",
+  "lessons": [
+   {
+    "title": "Frequency table",
+    "body": "Absolute frequency n_i is the count of a value. Relative frequency f_i = n_i / N. The cumulative frequency adds up frequencies in order. The sum of all f_i is 1.",
+    "code": ""
+   },
+   {
+    "title": "Choosing a chart",
+    "body": "Bar chart: qualitative or discrete data. Histogram: continuous data grouped in classes. Pie chart: shares of a whole, where each angle is f_i x 360 degrees.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: N = 50 and n_i = 10. What is f_i? (decimal)",
+    "answer": [
+     "0.2",
+     "20%",
+     "20"
+    ],
+    "why": "10 / 50 = 0.2."
+   },
+   {
+    "type": "mcq",
+    "q": "Which chart suits continuous data grouped in classes?",
+    "options": [
+     "Pie chart",
+     "Histogram",
+     "Bar chart of names",
+     "Table only"
+    ],
+    "answer": 1,
+    "why": "Histograms show classes of continuous values."
+   },
+   {
+    "type": "tf",
+    "q": "The sum of all relative frequencies is 1.",
+    "answer": true,
+    "why": "They add up to 100% of the data."
+   },
+   {
+    "type": "mcq",
+    "q": "In a pie chart, 25% of the data has an angle of:",
+    "options": [
+     "25",
+     "45",
+     "90",
+     "180"
+    ],
+    "answer": 2,
+    "why": "0.25 x 360 = 90 degrees."
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "module": "Statistics & probability",
+  "title": "Position parameters",
+  "icon": "chart",
+  "summary": "Mean, median and mode.",
+  "lessons": [
+   {
+    "title": "Mean",
+    "body": "The mean is the sum of the values divided by their number: mean = (x1 + ... + xn) / n. It is sensitive to extreme values.",
+    "code": ""
+   },
+   {
+    "title": "Median and mode",
+    "body": "The median splits the sorted data in two halves: the middle value if n is odd, the average of the two middle values if n is even. The mode is the most frequent value.",
+    "code": "Data: 2, 4, 4, 6, 9\nmean   = 25 / 5 = 5\nmedian = 4\nmode   = 4"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: mean of 2, 4, 4, 6, 9?",
+    "answer": [
+     "5"
+    ],
+    "why": "25 / 5 = 5."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: median of 2, 4, 4, 6, 9?",
+    "answer": [
+     "4"
+    ],
+    "why": "The middle value of the sorted list is 4."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: mode of 2, 4, 4, 6, 9?",
+    "answer": [
+     "4"
+    ],
+    "why": "4 appears twice."
+   },
+   {
+    "type": "mcq",
+    "q": "Median of 1, 3, 5, 7?",
+    "options": [
+     "3",
+     "4",
+     "5",
+     "16"
+    ],
+    "answer": 1,
+    "why": "(3 + 5) / 2 = 4."
+   },
+   {
+    "type": "tf",
+    "q": "The mean is more affected by extreme values than the median.",
+    "answer": true,
+    "why": "The median resists outliers."
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "module": "Statistics & probability",
+  "title": "Dispersion parameters",
+  "icon": "chart",
+  "summary": "How spread out are the data?",
+  "lessons": [
+   {
+    "title": "Range and variance",
+    "body": "Range = max - min. Variance = average of the squared gaps to the mean: Var = (1/n) x sum of (xi - mean)^2.",
+    "code": ""
+   },
+   {
+    "title": "Standard deviation",
+    "body": "The standard deviation is the square root of the variance and has the same unit as the data.",
+    "code": "Data: 2, 4, 6, 8   mean = 5\nVar = (9 + 1 + 1 + 9) / 4 = 5\nStd dev = sqrt(5) = 2.24"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: range of 3, 9, 5, 12?",
+    "answer": [
+     "9"
+    ],
+    "why": "12 - 3 = 9."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: variance (population) of 2, 4, 6, 8?",
+    "answer": [
+     "5"
+    ],
+    "why": "(9+1+1+9)/4 = 5."
+   },
+   {
+    "type": "mcq",
+    "q": "The standard deviation is:",
+    "options": [
+     "The square of the variance",
+     "The square root of the variance",
+     "The mean of the data",
+     "The range divided by 2"
+    ],
+    "answer": 1,
+    "why": "sd = sqrt(variance)."
+   },
+   {
+    "type": "tf",
+    "q": "A variance can be negative.",
+    "answer": false,
+    "why": "It is an average of squares, so never negative."
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "module": "Statistics & probability",
+  "title": "Bivariate descriptive statistics",
+  "icon": "chart",
+  "summary": "Two variables, one relationship.",
+  "lessons": [
+   {
+    "title": "Scatter plot and correlation",
+    "body": "A scatter plot shows pairs (x, y). The correlation coefficient r is always between -1 and 1: near 1 is a strong positive link, near -1 a strong negative link, near 0 no linear link.",
+    "code": ""
+   },
+   {
+    "title": "Linear regression",
+    "body": "The regression line y = a x + b predicts y from x. The slope is a = cov(x, y) / Var(x), and the line passes through the point of the two means.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "The correlation coefficient r lies between:",
+    "options": [
+     "0 and 1",
+     "-1 and 1",
+     "-10 and 10",
+     "0 and 100"
+    ],
+    "answer": 1,
+    "why": "|r| never exceeds 1."
+   },
+   {
+    "type": "tf",
+    "q": "r = 0.95 indicates a strong positive linear relation.",
+    "answer": true,
+    "why": "Close to +1 means strong and positive."
+   },
+   {
+    "type": "mcq",
+    "q": "The slope of the regression line is:",
+    "options": [
+     "cov(x,y) / Var(x)",
+     "Var(x) / cov(x,y)",
+     "mean(y)",
+     "r + 1"
+    ],
+    "answer": 0,
+    "why": "a = cov(x, y) / Var(x)."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: y = 2x + 1. What is y when x = 3?",
+    "answer": [
+     "7"
+    ],
+    "why": "2 x 3 + 1 = 7."
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "module": "Statistics & probability",
+  "title": "Combinatorics",
+  "icon": "chart",
+  "summary": "Count without listing.",
+  "lessons": [
+   {
+    "title": "Factorial and permutations",
+    "body": "n! = n x (n-1) x ... x 1, and 0! = 1. There are n! ways to order n different objects.",
+    "code": ""
+   },
+   {
+    "title": "Arrangements and combinations",
+    "body": "Arrangements (order matters): A(n,p) = n! / (n-p)!. Combinations (order does not matter): C(n,p) = n! / (p! (n-p)!).",
+    "code": "C(5,2) = 5! / (2! x 3!) = 10\nA(5,2) = 5 x 4 = 20"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: 5! = ?",
+    "answer": [
+     "120"
+    ],
+    "why": "5x4x3x2x1 = 120."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: C(5,2) = ?",
+    "answer": [
+     "10"
+    ],
+    "why": "120 / (2 x 6) = 10."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: A(5,2) = ?",
+    "answer": [
+     "20"
+    ],
+    "why": "5 x 4 = 20."
+   },
+   {
+    "type": "mcq",
+    "q": "When order matters you use:",
+    "options": [
+     "Combinations",
+     "Arrangements",
+     "Mean",
+     "Median"
+    ],
+    "answer": 1,
+    "why": "Arrangements count ordered choices."
+   },
+   {
+    "type": "tf",
+    "q": "C(n,0) = 1.",
+    "answer": true,
+    "why": "There is exactly one way to choose nothing."
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "module": "Statistics & probability",
+  "title": "Random variables",
+  "icon": "chart",
+  "summary": "Probability and expectation.",
+  "lessons": [
+   {
+    "title": "Probability basics",
+    "body": "A probability is a number between 0 and 1. The probabilities of all outcomes add up to 1. For equally likely outcomes, P(A) = favourable cases / possible cases.",
+    "code": ""
+   },
+   {
+    "title": "Discrete random variable",
+    "body": "A random variable X takes values x_i with probabilities p_i. Expectation: E(X) = sum of x_i p_i. Variance: Var(X) = E(X^2) - E(X)^2.",
+    "code": "Fair die: E(X) = (1+2+3+4+5+6)/6 = 3.5"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: P(heads) for a fair coin? (decimal)",
+    "answer": [
+     "0.5",
+     "1/2",
+     "50%"
+    ],
+    "why": "Two equally likely outcomes."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: X = 0 with p = 0.5 and X = 10 with p = 0.5. E(X)?",
+    "answer": [
+     "5"
+    ],
+    "why": "0 x 0.5 + 10 x 0.5 = 5."
+   },
+   {
+    "type": "tf",
+    "q": "The probabilities of all values of X add up to 1.",
+    "answer": true,
+    "why": "Something must happen."
+   },
+   {
+    "type": "mcq",
+    "q": "E(X) for a fair die is:",
+    "options": [
+     "3",
+     "3.5",
+     "4",
+     "6"
+    ],
+    "answer": 1,
+    "why": "21 / 6 = 3.5."
+   },
+   {
+    "type": "tf",
+    "q": "A probability can be 1.5.",
+    "answer": false,
+    "why": "Probabilities stay between 0 and 1."
+   }
+  ]
+ },
+ {
+  "id": "s8",
+  "module": "Statistics & probability",
+  "title": "Sampling and estimation",
+  "icon": "chart",
+  "summary": "Learn about a population from a sample.",
+  "lessons": [
+   {
+    "title": "Sampling",
+    "body": "A random sample gives every individual the same chance of being picked. A biased sample (for example only volunteers) gives misleading results. The sample mean estimates the population mean.",
+    "code": ""
+   },
+   {
+    "title": "Standard error and confidence interval",
+    "body": "Standard error = sigma / sqrt(n): it shrinks as n grows. A 95% confidence interval is mean +/- 1.96 x standard error.",
+    "code": "sigma = 10, n = 25  ->  SE = 10 / 5 = 2"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "The z value for a 95% confidence interval is about:",
+    "options": [
+     "1.00",
+     "1.65",
+     "1.96",
+     "2.58"
+    ],
+    "answer": 2,
+    "why": "z = 1.96 for 95%."
+   },
+   {
+    "type": "tf",
+    "q": "A larger sample gives a smaller standard error.",
+    "answer": true,
+    "why": "SE = sigma / sqrt(n) decreases when n grows."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: sigma = 10 and n = 25. Standard error?",
+    "answer": [
+     "2"
+    ],
+    "why": "10 / sqrt(25) = 2."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: mean = 50 and SE = 2. Upper bound of the 95% interval (use 1.96)?",
+    "answer": [
+     "53.92",
+     "53.9",
+     "54"
+    ],
+    "why": "50 + 1.96 x 2 = 53.92."
+   }
+  ]
+ },
+ {
+  "id": "s9",
+  "module": "Statistics & probability",
+  "title": "Hypothesis tests",
+  "icon": "chart",
+  "summary": "Decide with data, carefully.",
+  "lessons": [
+   {
+    "title": "H0, H1 and alpha",
+    "body": "H0 (null hypothesis) says there is no effect or difference. H1 is the alternative. The significance level alpha (often 0.05) is the risk of wrongly rejecting H0 that you accept.",
+    "code": ""
+   },
+   {
+    "title": "Decision and errors",
+    "body": "Compute the p-value. If p < alpha, reject H0; otherwise do not reject it. Type I error: rejecting H0 when it is true. Type II error: keeping H0 when it is false.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "You reject H0 when the p-value is smaller than alpha.",
+    "answer": true,
+    "why": "That is the decision rule."
+   },
+   {
+    "type": "mcq",
+    "q": "A type I error is:",
+    "options": [
+     "Rejecting H0 when it is true",
+     "Keeping H0 when it is false",
+     "Computing the mean wrongly",
+     "Using a small sample"
+    ],
+    "answer": 0,
+    "why": "It is a false alarm."
+   },
+   {
+    "type": "mcq",
+    "q": "H0 usually states:",
+    "options": [
+     "There is an effect",
+     "There is no effect or no difference",
+     "The sample is biased",
+     "alpha = 1"
+    ],
+    "answer": 1,
+    "why": "H0 is the default no-effect claim."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: p = 0.03 and alpha = 0.05. Reject H0? (yes/no)",
+    "answer": [
+     "yes"
+    ],
+    "why": "0.03 < 0.05, so reject."
+   },
+   {
+    "type": "tf",
+    "q": "Not rejecting H0 proves that H0 is true.",
+    "answer": false,
+    "why": "It only means the data are not strong enough against it."
+   }
+  ]
+ }
+]
