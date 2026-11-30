@@ -1,0 +1,1291 @@
+[
+ {
+  "id": "t1",
+  "icon": "tools",
+  "title": {
+   "en": "Meet the data scientist's toolbox",
+   "ar": "تعرّف على صندوق أدوات عالم البيانات"
+  },
+  "summary": {
+   "en": "Which tool for which job.",
+   "ar": "أي أداة لأي مهمة."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "The big picture",
+     "ar": "الصورة الكبيرة"
+    },
+    "body": {
+     "en": "A data scientist works in a loop: get data, clean it, explore it, build a model, then present the results. Each stage has a tool. You do not need every tool on day one: start with Colab or Jupyter and add the rest slowly.",
+     "ar": "يعمل عالم البيانات في دورة: جلب البيانات، تنظيفها (cleaning)، استكشافها (exploration)، بناء نموذج (modeling)، ثم عرض النتائج. لكل مرحلة أداة. لا تحتاج كل الأدوات من اليوم الأول: ابدأ بـ Colab أو Jupyter وأضف الباقي تدريجياً."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "The tools and their jobs",
+     "ar": "الأدوات ووظيفة كل واحدة"
+    },
+    "body": {
+     "en": "Python: the language. Jupyter and Colab: notebooks where code, results and notes live together. VS Code: a full editor for bigger projects. Git and GitHub: save versions and share your work. SQL and SQLite: store and query tables. Excel: a quick look at small data. Power BI and Tableau: dashboards. Kaggle: free datasets.",
+     "ar": "Python: اللغة. Jupyter وColab: دفاتر (notebooks) يجتمع فيها الكود والنتائج والملاحظات. VS Code: محرر كامل للمشاريع الأكبر. Git وGitHub: حفظ النسخ ومشاركة عملك. SQL وSQLite: تخزين الجداول والاستعلام عنها. Excel: نظرة سريعة على بيانات صغيرة. Power BI وTableau: لوحات المعلومات (dashboards). Kaggle: بيانات مجانية."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "Our order of work",
+     "ar": "ترتيب عملنا"
+    },
+    "body": {
+     "en": "Colab, then installing Python, then Jupyter, VS Code, Git and GitHub, SQLite, dashboards, and finally a complete project that uses everything.",
+     "ar": "Colab، ثم تثبيت Python، ثم Jupyter وVS Code وGit وGitHub وSQLite ولوحات المعلومات، وأخيراً مشروع كامل يستعمل كل شيء."
+    },
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which tool runs Python in the browser with no installation?",
+     "ar": "أي أداة تشغّل Python في المتصفح دون تثبيت؟"
+    },
+    "options": [
+     {
+      "en": "Google Colab",
+      "ar": "Google Colab"
+     },
+     {
+      "en": "Git",
+      "ar": "Git"
+     },
+     {
+      "en": "SQLite",
+      "ar": "SQLite"
+     },
+     {
+      "en": "Power BI",
+      "ar": "Power BI"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "Colab runs in your browser.",
+     "ar": "Colab يعمل داخل المتصفح."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which pair saves project versions and shares them online?",
+     "ar": "أي ثنائي يحفظ نسخ المشروع ويشاركها عبر الإنترنت؟"
+    },
+    "options": [
+     {
+      "en": "Excel and Tableau",
+      "ar": "Excel and Tableau"
+     },
+     {
+      "en": "Git and GitHub",
+      "ar": "Git and GitHub"
+     },
+     {
+      "en": "pip and venv",
+      "ar": "pip and venv"
+     },
+     {
+      "en": "Kaggle and Colab",
+      "ar": "Kaggle and Colab"
+     }
+    ],
+    "answer": 1,
+    "why": {
+     "en": "Git tracks versions, GitHub hosts them online.",
+     "ar": "Git يتتبع النسخ وGitHub يستضيفها على الإنترنت."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "You must install every tool before writing your first Python line.",
+     "ar": "يجب تثبيت كل الأدوات قبل كتابة أول سطر Python."
+    },
+    "answer": false,
+    "why": {
+     "en": "Start with Colab: nothing to install.",
+     "ar": "ابدأ بـ Colab: لا شيء لتثبيته."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "A notebook is a file that mixes:",
+     "ar": "الدفتر (notebook) ملف يجمع:"
+    },
+    "options": [
+     {
+      "en": "Code, results and notes",
+      "ar": "الكود والنتائج والملاحظات"
+     },
+     {
+      "en": "Only images",
+      "ar": "الصور فقط"
+     },
+     {
+      "en": "Only databases",
+      "ar": "قواعد البيانات فقط"
+     },
+     {
+      "en": "Only formulas",
+      "ar": "المعادلات فقط"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "That is why notebooks suit data work.",
+     "ar": "لهذا تناسب الدفاتر عمل البيانات."
+    }
+   }
+  ]
+ },
+ {
+  "id": "t2",
+  "icon": "tools",
+  "title": {
+   "en": "Google Colab: code in 2 minutes",
+   "ar": "Google Colab: برمجة في دقيقتين"
+  },
+  "summary": {
+   "en": "No installation needed.",
+   "ar": "بدون أي تثبيت."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "Open Colab",
+     "ar": "افتح Colab"
+    },
+    "body": {
+     "en": "1. Open colab.research.google.com in your browser.\n2. Sign in with a Google account.\n3. Click New notebook.",
+     "ar": "1. افتح colab.research.google.com في المتصفح.\n2. سجّل الدخول بحساب Google.\n3. اضغط New notebook."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "Cells",
+     "ar": "الخلايا (Cells)"
+    },
+    "body": {
+     "en": "A notebook is made of cells. A code cell runs Python: press Shift+Enter to run it. A text cell holds notes: use the + Text button. Runtime then Run all runs everything.",
+     "ar": "الدفتر مكوّن من خلايا. خلية الكود تشغّل Python: اضغط Shift+Enter لتشغيلها. خلية النص للملاحظات: زر + Text. القائمة Runtime ثم Run all تشغّل كل شيء."
+    },
+    "code": "print(\"Hello, data!\")\n2 + 3"
+   },
+   {
+    "title": {
+     "en": "Load your own data",
+     "ar": "حمّل بياناتك"
+    },
+    "body": {
+     "en": "Click the folder icon on the left, upload your CSV, then read it with pandas. Uploaded files disappear when the session ends, so save the notebook in Drive with File then Save.",
+     "ar": "اضغط أيقونة المجلد على اليسار، ارفع ملف CSV، ثم اقرأه بـ pandas. الملفات المرفوعة تختفي عند انتهاء الجلسة، لذا احفظ الدفتر في Drive عبر File ثم Save."
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"data.csv\")\ndf.head()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Shortcut to run a cell:",
+     "ar": "اختصار تشغيل خلية:"
+    },
+    "options": [
+     {
+      "en": "Shift+Enter",
+      "ar": "Shift+Enter"
+     },
+     {
+      "en": "Ctrl+Z",
+      "ar": "Ctrl+Z"
+     },
+     {
+      "en": "Alt+F4",
+      "ar": "Alt+F4"
+     },
+     {
+      "en": "Tab",
+      "ar": "Tab"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "Shift+Enter runs the cell.",
+     "ar": "Shift+Enter يشغّل الخلية."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "Files uploaded to a Colab session stay there forever.",
+     "ar": "الملفات المرفوعة إلى جلسة Colab تبقى للأبد."
+    },
+    "answer": false,
+    "why": {
+     "en": "They vanish when the session ends.",
+     "ar": "تختفي عند انتهاء الجلسة."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which library reads a CSV file here?",
+     "ar": "أي مكتبة تقرأ ملف CSV هنا؟"
+    },
+    "options": [
+     {
+      "en": "pandas",
+      "ar": "pandas"
+     },
+     {
+      "en": "sqlite3",
+      "ar": "sqlite3"
+     },
+     {
+      "en": "git",
+      "ar": "git"
+     },
+     {
+      "en": "venv",
+      "ar": "venv"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "pd.read_csv comes from pandas.",
+     "ar": "الدالة pd.read_csv من pandas."
+    }
+   },
+   {
+    "type": "fill",
+    "q": {
+     "en": "Exercise: type the method that shows the first 5 rows of df (with brackets).",
+     "ar": "تمرين: اكتب الدالة التي تعرض أول 5 صفوف من df (مع الأقواس)."
+    },
+    "answer": [
+     "head()",
+     "df.head()"
+    ],
+    "why": {
+     "en": "df.head() shows the first 5 rows.",
+     "ar": "df.head() تعرض أول 5 صفوف."
+    }
+   }
+  ]
+ },
+ {
+  "id": "t3",
+  "icon": "tools",
+  "title": {
+   "en": "Install Python on your computer",
+   "ar": "ثبّت Python على حاسوبك"
+  },
+  "summary": {
+   "en": "Python, pip and virtual environments.",
+   "ar": "Python وpip والبيئات الافتراضية."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "Download and install",
+     "ar": "التحميل والتثبيت"
+    },
+    "body": {
+     "en": "1. Go to python.org/downloads and click the Download Python button.\n2. Run the installer. On Windows, tick Add python.exe to PATH at the bottom of the first screen.\n3. Click Install Now and wait for Setup was successful.",
+     "ar": "1. اذهب إلى python.org/downloads واضغط زر Download Python.\n2. شغّل المثبّت. في Windows فعّل خيار Add python.exe to PATH أسفل الشاشة الأولى.\n3. اضغط Install Now وانتظر ظهور Setup was successful."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "Check it works",
+     "ar": "تحقق أنه يعمل"
+    },
+    "body": {
+     "en": "Open Command Prompt (Windows) or Terminal (Mac/Linux) and type the commands. A version number means success. If you see not recognized, reinstall and tick PATH.",
+     "ar": "افتح Command Prompt (في Windows) أو Terminal (في Mac/Linux) واكتب الأوامر. ظهور رقم الإصدار يعني النجاح. إذا ظهر not recognized أعد التثبيت وفعّل PATH."
+    },
+    "code": "python --version\npip --version"
+   },
+   {
+    "title": {
+     "en": "Libraries and virtual environments",
+     "ar": "المكتبات والبيئات الافتراضية"
+    },
+    "body": {
+     "en": "pip installs libraries. A virtual environment keeps each project libraries separate, which avoids version conflicts.",
+     "ar": "pip يثبّت المكتبات. البيئة الافتراضية (virtual environment) تفصل مكتبات كل مشروع عن غيره وتتجنب تعارض الإصدارات."
+    },
+    "code": "pip install numpy pandas matplotlib\npython -m venv env\nenv\\Scripts\\activate        (Windows)\nsource env/bin/activate     (Mac/Linux)"
+   },
+   {
+    "title": {
+     "en": "Alternative: Anaconda",
+     "ar": "بديل: Anaconda"
+    },
+    "body": {
+     "en": "Download Anaconda Distribution from anaconda.com. It installs Python, Jupyter, pandas, NumPy and more in one go. It is heavy (several GB) but handy if pip gives you trouble.",
+     "ar": "حمّل Anaconda Distribution من anaconda.com. يثبّت Python وJupyter وpandas وNumPy وغيرها دفعة واحدة. حجمه كبير (عدة GB) لكنه مفيد إذا واجهت مشاكل مع pip."
+    },
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which box must you tick in the Windows installer?",
+     "ar": "أي خيار يجب تفعيله في مثبّت Windows؟"
+    },
+    "options": [
+     {
+      "en": "Add python.exe to PATH",
+      "ar": "Add python.exe to PATH"
+     },
+     {
+      "en": "Install for gaming",
+      "ar": "Install for gaming"
+     },
+     {
+      "en": "Disable pip",
+      "ar": "Disable pip"
+     },
+     {
+      "en": "Remove old files",
+      "ar": "Remove old files"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "PATH lets the terminal find python.",
+     "ar": "PATH يتيح للطرفية إيجاد python."
+    }
+   },
+   {
+    "type": "fill",
+    "q": {
+     "en": "Exercise: type the command that shows your Python version.",
+     "ar": "تمرين: اكتب الأمر الذي يعرض إصدار Python."
+    },
+    "answer": [
+     "python --version",
+     "python -v"
+    ],
+    "why": {
+     "en": "python --version prints the version.",
+     "ar": "python --version يطبع الإصدار."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "pip is used to:",
+     "ar": "pip يُستعمل من أجل:"
+    },
+    "options": [
+     {
+      "en": "Install libraries",
+      "ar": "تثبيت المكتبات"
+     },
+     {
+      "en": "Draw charts",
+      "ar": "رسم المخططات"
+     },
+     {
+      "en": "Edit photos",
+      "ar": "تعديل الصور"
+     },
+     {
+      "en": "Open Excel",
+      "ar": "فتح Excel"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "pip downloads and installs packages.",
+     "ar": "pip يحمّل الحزم ويثبّتها."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "A virtual environment keeps one project libraries separate from the others.",
+     "ar": "البيئة الافتراضية تفصل مكتبات مشروع عن بقية المشاريع."
+    },
+    "answer": true,
+    "why": {
+     "en": "That prevents version conflicts.",
+     "ar": "هذا يمنع تعارض الإصدارات."
+    }
+   }
+  ]
+ },
+ {
+  "id": "t4",
+  "icon": "tools",
+  "title": {
+   "en": "Jupyter: your data notebook",
+   "ar": "Jupyter: دفتر البيانات"
+  },
+  "summary": {
+   "en": "Install it, launch it, use it well.",
+   "ar": "ثبّته وشغّله واستعمله جيداً."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "Install and launch",
+     "ar": "التثبيت والتشغيل"
+    },
+    "body": {
+     "en": "JupyterLab is the modern interface. Install it with pip, then start it: your browser opens on a local address. Classic Jupyter Notebook works the same way with the command jupyter notebook.",
+     "ar": "JupyterLab هو الواجهة الحديثة. ثبّته بـ pip ثم شغّله: يفتح المتصفح على عنوان محلي. دفتر Jupyter الكلاسيكي يعمل بالطريقة نفسها بالأمر jupyter notebook."
+    },
+    "code": "pip install jupyterlab\njupyter lab"
+   },
+   {
+    "title": {
+     "en": "Working in a notebook",
+     "ar": "العمل داخل الدفتر"
+    },
+    "body": {
+     "en": "Click Python 3 under Notebook to create a file. Use code cells for Python and Markdown cells for titles and notes. Run with Shift+Enter. Save with Ctrl+S: the file ends with .ipynb.",
+     "ar": "اضغط Python 3 تحت Notebook لإنشاء ملف. استعمل خلايا الكود لـ Python وخلايا Markdown للعناوين والملاحظات. شغّل بـ Shift+Enter. احفظ بـ Ctrl+S: امتداد الملف .ipynb."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "Good habits",
+     "ar": "عادات جيدة"
+    },
+    "body": {
+     "en": "One idea per cell. Explain with Markdown headings. Before sharing, choose Kernel then Restart and Run All to prove the notebook works from top to bottom. Keep data files in the same folder.",
+     "ar": "فكرة واحدة في كل خلية. اشرح بعناوين Markdown. قبل المشاركة اختر Kernel ثم Restart and Run All لتتأكد أن الدفتر يعمل من الأعلى إلى الأسفل. ضع ملفات البيانات في المجلد نفسه."
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ndf.describe()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": {
+     "en": "Exercise: type the command that starts JupyterLab.",
+     "ar": "تمرين: اكتب الأمر الذي يشغّل JupyterLab."
+    },
+    "answer": [
+     "jupyter lab",
+     "jupyter-lab"
+    ],
+    "why": {
+     "en": "jupyter lab launches it.",
+     "ar": "jupyter lab يشغّله."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "A Jupyter notebook file ends with:",
+     "ar": "ملف دفتر Jupyter ينتهي بـ:"
+    },
+    "options": [
+     {
+      "en": ".ipynb",
+      "ar": ".ipynb"
+     },
+     {
+      "en": ".exe",
+      "ar": ".exe"
+     },
+     {
+      "en": ".docx",
+      "ar": ".docx"
+     },
+     {
+      "en": ".png",
+      "ar": ".png"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "ipynb means interactive Python notebook.",
+     "ar": "ipynb اختصار لدفتر Python التفاعلي."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "Restart and Run All checks that a notebook works from top to bottom.",
+     "ar": "Restart and Run All يتحقق أن الدفتر يعمل من الأعلى إلى الأسفل."
+    },
+    "answer": true,
+    "why": {
+     "en": "It removes hidden state from old runs.",
+     "ar": "يزيل الحالة المخفية من التشغيلات القديمة."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "A Markdown cell is used for:",
+     "ar": "خلية Markdown تُستعمل من أجل:"
+    },
+    "options": [
+     {
+      "en": "Titles and notes",
+      "ar": "العناوين والملاحظات"
+     },
+     {
+      "en": "Running Python",
+      "ar": "تشغيل Python"
+     },
+     {
+      "en": "Installing pip",
+      "ar": "تثبيت pip"
+     },
+     {
+      "en": "Deleting data",
+      "ar": "حذف البيانات"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "Markdown holds formatted text.",
+     "ar": "Markdown يحمل نصاً منسقاً."
+    }
+   }
+  ]
+ },
+ {
+  "id": "t5",
+  "icon": "tools",
+  "title": {
+   "en": "VS Code for data projects",
+   "ar": "VS Code لمشاريع البيانات"
+  },
+  "summary": {
+   "en": "A real editor for bigger work.",
+   "ar": "محرر حقيقي للأعمال الأكبر."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "Install",
+     "ar": "التثبيت"
+    },
+    "body": {
+     "en": "Go to code.visualstudio.com, click Download, run the installer with the default options, then open VS Code.",
+     "ar": "اذهب إلى code.visualstudio.com، اضغط Download، شغّل المثبّت بالخيارات الافتراضية ثم افتح VS Code."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "Extensions",
+     "ar": "الإضافات (Extensions)"
+    },
+    "body": {
+     "en": "Click the Extensions icon (four squares) on the left. Search and install Python and Jupyter, both by Microsoft.",
+     "ar": "اضغط أيقونة Extensions (أربعة مربعات) على اليسار. ابحث عن Python وJupyter وثبّتهما، كلاهما من Microsoft."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "Open a project and run code",
+     "ar": "افتح مشروعاً وشغّل الكود"
+    },
+    "body": {
+     "en": "File then Open Folder. Press Ctrl+Shift+P, type Python: Select Interpreter and pick your environment. Create analysis.py and run it with the play button. A file ending in .ipynb opens as a notebook. The built-in terminal opens with Ctrl+backtick.",
+     "ar": "File ثم Open Folder. اضغط Ctrl+Shift+P واكتب Python: Select Interpreter واختر بيئتك. أنشئ analysis.py وشغّله بزر التشغيل. الملف المنتهي بـ .ipynb يُفتح كدفتر. الطرفية المدمجة تُفتح بـ Ctrl+backtick."
+    },
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which extension adds Python support?",
+     "ar": "أي إضافة تضيف دعم Python؟"
+    },
+    "options": [
+     {
+      "en": "Python (Microsoft)",
+      "ar": "Python (Microsoft)"
+     },
+     {
+      "en": "Paint",
+      "ar": "Paint"
+     },
+     {
+      "en": "Snake",
+      "ar": "Snake"
+     },
+     {
+      "en": "Notes",
+      "ar": "Notes"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "It gives running, debugging and completion.",
+     "ar": "تعطي التشغيل والتصحيح والإكمال التلقائي."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which shortcut opens the command palette?",
+     "ar": "أي اختصار يفتح لوحة الأوامر؟"
+    },
+    "options": [
+     {
+      "en": "Ctrl+Shift+P",
+      "ar": "Ctrl+Shift+P"
+     },
+     {
+      "en": "Ctrl+Q",
+      "ar": "Ctrl+Q"
+     },
+     {
+      "en": "Alt+Tab",
+      "ar": "Alt+Tab"
+     },
+     {
+      "en": "F1+F2",
+      "ar": "F1+F2"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "It lets you type any command.",
+     "ar": "تتيح لك كتابة أي أمر."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "VS Code can open .ipynb notebooks with the Jupyter extension.",
+     "ar": "يستطيع VS Code فتح دفاتر .ipynb بإضافة Jupyter."
+    },
+    "answer": true,
+    "why": {
+     "en": "You can run cells inside the editor.",
+     "ar": "يمكنك تشغيل الخلايا داخل المحرر."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Why select an interpreter?",
+     "ar": "لماذا نختار المفسّر (interpreter)؟"
+    },
+    "options": [
+     {
+      "en": "To tell VS Code which Python and libraries to run",
+      "ar": "ليعرف VS Code أي Python ومكتبات يشغّل"
+     },
+     {
+      "en": "To change the theme",
+      "ar": "لتغيير المظهر"
+     },
+     {
+      "en": "To print the file",
+      "ar": "لطباعة الملف"
+     },
+     {
+      "en": "To rename the folder",
+      "ar": "لإعادة تسمية المجلد"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "Each environment has its own libraries.",
+     "ar": "لكل بيئة مكتباتها الخاصة."
+    }
+   }
+  ]
+ },
+ {
+  "id": "t6",
+  "icon": "tools",
+  "title": {
+   "en": "Git and GitHub: save and share",
+   "ar": "Git وGitHub: الحفظ والمشاركة"
+  },
+  "summary": {
+   "en": "Version control for your projects.",
+   "ar": "التحكم في نسخ مشاريعك."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "Install Git, meet GitHub",
+     "ar": "ثبّت Git وتعرّف على GitHub"
+    },
+    "body": {
+     "en": "Download Git from git-scm.com and install with defaults, then check it. GitHub is a website that stores Git projects online: create a free account at github.com.",
+     "ar": "حمّل Git من git-scm.com وثبّته بالخيارات الافتراضية ثم تحقق منه. GitHub موقع يخزّن مشاريع Git على الإنترنت: أنشئ حساباً مجانياً في github.com."
+    },
+    "code": "git --version"
+   },
+   {
+    "title": {
+     "en": "Your first commit",
+     "ar": "أول commit"
+    },
+    "body": {
+     "en": "git add chooses what to save, and git commit saves a snapshot with a message.",
+     "ar": "الأمر git add يحدد ما سيُحفظ، والأمر git commit يحفظ لقطة (snapshot) مع رسالة."
+    },
+    "code": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit init\ngit add .\ngit commit -m \"first version\""
+   },
+   {
+    "title": {
+     "en": "Publish on GitHub",
+     "ar": "النشر على GitHub"
+    },
+    "body": {
+     "en": "On github.com click New repository and keep it empty. Copy its address, then connect and push. Add a README.md that explains your project: it is your shop window.",
+     "ar": "في github.com اضغط New repository واتركه فارغاً. انسخ عنوانه ثم اربط وارفع. أضف ملف README.md يشرح مشروعك: هو واجهة عرضك."
+    },
+    "code": "git branch -M main\ngit remote add origin https://github.com/USER/REPO.git\ngit push -u origin main"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": {
+     "en": "git add . does what?",
+     "ar": "ماذا يفعل git add . ؟"
+    },
+    "options": [
+     {
+      "en": "Prepares all changes to be saved",
+      "ar": "يجهّز كل التغييرات للحفظ"
+     },
+     {
+      "en": "Deletes the project",
+      "ar": "يحذف المشروع"
+     },
+     {
+      "en": "Uploads to GitHub",
+      "ar": "يرفع إلى GitHub"
+     },
+     {
+      "en": "Installs Python",
+      "ar": "يثبّت Python"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "It stages the files for the next commit.",
+     "ar": "يضع الملفات في منطقة التجهيز للـ commit القادم."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which command saves a snapshot?",
+     "ar": "أي أمر يحفظ لقطة؟"
+    },
+    "options": [
+     {
+      "en": "git commit",
+      "ar": "git commit"
+     },
+     {
+      "en": "git view",
+      "ar": "git view"
+     },
+     {
+      "en": "git open",
+      "ar": "git open"
+     },
+     {
+      "en": "git copy",
+      "ar": "git copy"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "commit records the snapshot.",
+     "ar": "commit يسجّل اللقطة."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "Git and GitHub are the same thing.",
+     "ar": "Git وGitHub شيء واحد."
+    },
+    "answer": false,
+    "why": {
+     "en": "Git is a tool on your computer; GitHub is a website.",
+     "ar": "Git أداة على حاسوبك، وGitHub موقع."
+    }
+   },
+   {
+    "type": "fill",
+    "q": {
+     "en": "Exercise: type the command (two words) that sends commits to GitHub.",
+     "ar": "تمرين: اكتب الأمر (كلمتان) الذي يرسل الـ commits إلى GitHub."
+    },
+    "answer": [
+     "git push"
+    ],
+    "why": {
+     "en": "git push uploads your commits.",
+     "ar": "git push يرفع الـ commits."
+    }
+   }
+  ]
+ },
+ {
+  "id": "t7",
+  "icon": "tools",
+  "title": {
+   "en": "Databases: SQL and SQLite",
+   "ar": "قواعد البيانات: SQL وSQLite"
+  },
+  "summary": {
+   "en": "Ask questions to tables.",
+   "ar": "اطرح أسئلة على الجداول."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "Why SQL",
+     "ar": "لماذا SQL"
+    },
+    "body": {
+     "en": "Databases store data in tables. SQL (Structured Query Language) asks questions: SELECT picks columns, WHERE filters rows, GROUP BY groups them.",
+     "ar": "قواعد البيانات تخزّن البيانات في جداول. لغة SQL تطرح الأسئلة: SELECT تختار الأعمدة وWHERE تصفّي الصفوف وGROUP BY تجمّعها."
+    },
+    "code": "SELECT city, COUNT(*)\nFROM customers\nWHERE age > 18\nGROUP BY city;"
+   },
+   {
+    "title": {
+     "en": "DB Browser for SQLite",
+     "ar": "برنامج DB Browser for SQLite"
+    },
+    "body": {
+     "en": "Download it free from sqlitebrowser.org and install it. Choose New Database and save the file, then Create Table. Use the Browse Data tab to see rows and Execute SQL to run queries. Press Ctrl+S to write changes.",
+     "ar": "حمّله مجاناً من sqlitebrowser.org وثبّته. اختر New Database واحفظ الملف ثم Create Table. تبويب Browse Data يعرض الصفوف وتبويب Execute SQL ينفذ الاستعلامات. اضغط Ctrl+S لحفظ التغييرات."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "SQLite from Python",
+     "ar": "SQLite من Python"
+    },
+    "body": {
+     "en": "The sqlite3 module ships with Python, nothing to install. Use ? placeholders instead of pasting values into the text: it is safer and cleaner.",
+     "ar": "وحدة sqlite3 تأتي مع Python ولا تحتاج تثبيتاً. استعمل العلامة ? بدل لصق القيم في النص: أكثر أماناً ووضوحاً."
+    },
+    "code": "import sqlite3\ncon = sqlite3.connect(\"shop.db\")\ncur = con.cursor()\ncur.execute(\"SELECT name, price FROM products WHERE price > ?\", (10,))\nprint(cur.fetchall())\ncon.close()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which SQL keyword filters rows?",
+     "ar": "أي كلمة SQL تصفّي الصفوف؟"
+    },
+    "options": [
+     {
+      "en": "WHERE",
+      "ar": "WHERE"
+     },
+     {
+      "en": "DROP",
+      "ar": "DROP"
+     },
+     {
+      "en": "JOIN",
+      "ar": "JOIN"
+     },
+     {
+      "en": "ORDER",
+      "ar": "ORDER"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "WHERE keeps only matching rows.",
+     "ar": "WHERE تُبقي الصفوف المطابقة فقط."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which Python module opens SQLite databases?",
+     "ar": "أي وحدة Python تفتح قواعد SQLite؟"
+    },
+    "options": [
+     {
+      "en": "sqlite3",
+      "ar": "sqlite3"
+     },
+     {
+      "en": "sqlbase",
+      "ar": "sqlbase"
+     },
+     {
+      "en": "db_open",
+      "ar": "db_open"
+     },
+     {
+      "en": "litepy",
+      "ar": "litepy"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "sqlite3 is built into Python.",
+     "ar": "sqlite3 مدمجة في Python."
+    }
+   },
+   {
+    "type": "fill",
+    "q": {
+     "en": "Exercise: a table has 7 rows. What does SELECT COUNT(*) return?",
+     "ar": "تمرين: جدول فيه 7 صفوف. ماذا يعيد SELECT COUNT(*) ؟"
+    },
+    "answer": [
+     "7"
+    ],
+    "why": {
+     "en": "COUNT(*) counts rows: 7.",
+     "ar": "COUNT(*) يعدّ الصفوف: 7."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "Use ? placeholders instead of pasting values into SQL text.",
+     "ar": "استعمل ? بدل لصق القيم في نص SQL."
+    },
+    "answer": true,
+    "why": {
+     "en": "It avoids mistakes and SQL injection.",
+     "ar": "يتجنب الأخطاء وحقن SQL."
+    }
+   }
+  ]
+ },
+ {
+  "id": "t8",
+  "icon": "tools",
+  "title": {
+   "en": "Dashboards: Excel, Power BI, Tableau",
+   "ar": "لوحات المعلومات: Excel وPower BI وTableau"
+  },
+  "summary": {
+   "en": "Show your results to anyone.",
+   "ar": "اعرض نتائجك لأي شخص."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "Excel and Google Sheets",
+     "ar": "Excel وGoogle Sheets"
+    },
+    "body": {
+     "en": "Great for a quick look at small data: open the CSV, sort, filter, then Insert and PivotTable to summarise and add a chart. Also useful to double-check your Python results.",
+     "ar": "ممتازان لنظرة سريعة على بيانات صغيرة: افتح CSV وافرز وصفِّ ثم Insert وPivotTable للتلخيص وأضف مخططاً. مفيدان أيضاً لمراجعة نتائج Python."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "Power BI Desktop and Tableau Public",
+     "ar": "Power BI Desktop وTableau Public"
+    },
+    "body": {
+     "en": "Power BI Desktop is free and runs on Windows: get it from the Microsoft Store or powerbi.microsoft.com. Home, Get data, Text/CSV, Load, then drag fields onto the canvas to build visuals. Tableau Public is free for Windows and Mac at public.tableau.com, but your published work is public.",
+     "ar": "Power BI Desktop مجاني ويعمل على Windows: حمّله من Microsoft Store أو powerbi.microsoft.com. Home ثم Get data ثم Text/CSV ثم Load، ثم اسحب الحقول على اللوحة لبناء المخططات. Tableau Public مجاني لـ Windows وMac في public.tableau.com لكن أعمالك المنشورة تكون عامة."
+    },
+    "code": ""
+   },
+   {
+    "title": {
+     "en": "Choose the right chart",
+     "ar": "اختر المخطط المناسب"
+    },
+    "body": {
+     "en": "Line chart for change over time. Bar chart to compare categories. Scatter plot for a relation between two numbers. Table when exact numbers matter. Python cleans and models, BI tools present to non-technical people.",
+     "ar": "مخطط خطي لتغيّر الزمن. أعمدة لمقارنة الفئات. مبعثر (scatter) للعلاقة بين رقمين. جدول عندما تهم الأرقام الدقيقة. Python ينظف ويبني النماذج وأدوات BI تعرض لغير التقنيين."
+    },
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Best chart to show change over time:",
+     "ar": "أفضل مخطط لإظهار التغير عبر الزمن:"
+    },
+    "options": [
+     {
+      "en": "Line chart",
+      "ar": "مخطط خطي"
+     },
+     {
+      "en": "Pie chart",
+      "ar": "مخطط دائري"
+     },
+     {
+      "en": "Table of names",
+      "ar": "جدول أسماء"
+     },
+     {
+      "en": "Word cloud",
+      "ar": "سحابة كلمات"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "Lines show trends clearly.",
+     "ar": "الخطوط تُظهر الاتجاهات بوضوح."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which tool is free but Windows-only?",
+     "ar": "أي أداة مجانية لكن لـ Windows فقط؟"
+    },
+    "options": [
+     {
+      "en": "Power BI Desktop",
+      "ar": "Power BI Desktop"
+     },
+     {
+      "en": "Tableau Public",
+      "ar": "Tableau Public"
+     },
+     {
+      "en": "Excel Online",
+      "ar": "Excel Online"
+     },
+     {
+      "en": "Colab",
+      "ar": "Colab"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "Power BI Desktop runs on Windows.",
+     "ar": "Power BI Desktop يعمل على Windows."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "Work published on Tableau Public is visible to everyone.",
+     "ar": "الأعمال المنشورة على Tableau Public يراها الجميع."
+    },
+    "answer": true,
+    "why": {
+     "en": "Never publish private data there.",
+     "ar": "لا تنشر بيانات خاصة هناك."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which feature summarises a table by categories in Excel?",
+     "ar": "أي ميزة تلخّص جدولاً حسب الفئات في Excel؟"
+    },
+    "options": [
+     {
+      "en": "PivotTable",
+      "ar": "PivotTable"
+     },
+     {
+      "en": "Spell check",
+      "ar": "Spell check"
+     },
+     {
+      "en": "Print preview",
+      "ar": "Print preview"
+     },
+     {
+      "en": "Macros only",
+      "ar": "Macros only"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "PivotTable groups and sums quickly.",
+     "ar": "PivotTable تجمّع وتجمع بسرعة."
+    }
+   }
+  ]
+ },
+ {
+  "id": "t9",
+  "icon": "tools",
+  "title": {
+   "en": "Project: your first dataset",
+   "ar": "مشروع: أول مجموعة بيانات"
+  },
+  "summary": {
+   "en": "Use every tool in one real project.",
+   "ar": "استعمل كل الأدوات في مشروع واحد حقيقي."
+  },
+  "lessons": [
+   {
+    "title": {
+     "en": "Prepare the workspace",
+     "ar": "جهّز مساحة العمل"
+    },
+    "body": {
+     "en": "1. Create a free account on kaggle.com, open Datasets, pick a small CSV (for example student performance) and download it.\n2. Make a folder first-project and put the CSV inside.\n3. Open a terminal in that folder and run the commands.",
+     "ar": "1. أنشئ حساباً مجانياً في kaggle.com وافتح Datasets واختر ملف CSV صغيراً (مثلاً أداء الطلاب) وحمّله.\n2. أنشئ مجلداً first-project وضع الملف داخله.\n3. افتح طرفية في المجلد ونفّذ الأوامر."
+    },
+    "code": "python -m venv env\nenv\\Scripts\\activate\npip install pandas matplotlib jupyterlab\njupyter lab"
+   },
+   {
+    "title": {
+     "en": "Explore and clean",
+     "ar": "استكشف ونظّف"
+    },
+    "body": {
+     "en": "Always look first: head shows rows, info shows types and missing values, describe gives statistics. Then remove duplicates and handle missing values.",
+     "ar": "انظر دائماً أولاً: head تعرض الصفوف وinfo تعرض الأنواع والقيم المفقودة وdescribe تعطي الإحصاءات. ثم احذف المكررات وعالج القيم المفقودة."
+    },
+    "code": "import pandas as pd\ndf = pd.read_csv(\"data.csv\")\ndf.head()\ndf.info()\ndf.describe()\ndf.isna().sum()\ndf = df.drop_duplicates()\ndf = df.dropna()"
+   },
+   {
+    "title": {
+     "en": "Analyse and plot",
+     "ar": "حلّل وارسم"
+    },
+    "body": {
+     "en": "Group by a category and compute the mean, then draw it. Replace the column names with the ones in your file.",
+     "ar": "جمّع حسب فئة واحسب المتوسط ثم ارسمه. استبدل أسماء الأعمدة بما في ملفك."
+    },
+    "code": "import matplotlib.pyplot as plt\navg = df.groupby(\"category\")[\"score\"].mean()\nprint(avg)\navg.plot(kind=\"bar\")\nplt.title(\"Average score by category\")\nplt.show()"
+   },
+   {
+    "title": {
+     "en": "Share it",
+     "ar": "شاركه"
+    },
+    "body": {
+     "en": "In a Markdown cell write three sentences: the question, what you found, and one limit of the data. Save the notebook, add a README.md, then push to GitHub as in the Git step. This is the first piece of your portfolio.",
+     "ar": "في خلية Markdown اكتب ثلاث جمل: السؤال وما وجدته وحدّاً واحداً للبيانات. احفظ الدفتر وأضف README.md ثم ارفع إلى GitHub كما في خطوة Git. هذه أول قطعة في ملف أعمالك (portfolio)."
+    },
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": {
+     "en": "First thing to do after loading a CSV:",
+     "ar": "أول شيء بعد تحميل CSV:"
+    },
+    "options": [
+     {
+      "en": "Look at it with head() and info()",
+      "ar": "انظر إليه بـ head() وinfo()"
+     },
+     {
+      "en": "Train a model",
+      "ar": "درّب نموذجاً"
+     },
+     {
+      "en": "Delete columns",
+      "ar": "احذف أعمدة"
+     },
+     {
+      "en": "Publish it",
+      "ar": "انشره"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "Always inspect data before touching it.",
+     "ar": "افحص البيانات دائماً قبل أي تعديل."
+    }
+   },
+   {
+    "type": "fill",
+    "q": {
+     "en": "Exercise: type the pandas expression that counts missing values per column (start with df).",
+     "ar": "تمرين: اكتب تعبير pandas الذي يعدّ القيم المفقودة لكل عمود (ابدأ بـ df)."
+    },
+    "answer": [
+     "df.isna().sum()",
+     "isna().sum()"
+    ],
+    "why": {
+     "en": "df.isna().sum() counts the missing values.",
+     "ar": "df.isna().sum() تعدّ القيم المفقودة."
+    }
+   },
+   {
+    "type": "mcq",
+    "q": {
+     "en": "Which line draws a bar chart from the Series avg?",
+     "ar": "أي سطر يرسم أعمدة من السلسلة avg؟"
+    },
+    "options": [
+     {
+      "en": "avg.plot(kind=\"bar\")",
+      "ar": "avg.plot(kind=\"bar\")"
+     },
+     {
+      "en": "avg.delete()",
+      "ar": "avg.delete()"
+     },
+     {
+      "en": "avg.install()",
+      "ar": "avg.install()"
+     },
+     {
+      "en": "avg.push()",
+      "ar": "avg.push()"
+     }
+    ],
+    "answer": 0,
+    "why": {
+     "en": "plot(kind=bar) draws bars.",
+     "ar": "plot(kind=bar) ترسم أعمدة."
+    }
+   },
+   {
+    "type": "tf",
+    "q": {
+     "en": "A project is finished once the code runs, no explanation needed.",
+     "ar": "المشروع ينتهي بمجرد أن يعمل الكود دون شرح."
+    },
+    "answer": false,
+    "why": {
+     "en": "Conclusions and a README make it useful.",
+     "ar": "الخلاصة وملف README يجعلانه مفيداً."
+    }
+   }
+  ]
+ }
+]

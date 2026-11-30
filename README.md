@@ -3,11 +3,12 @@
 Developer: Ahmed AZIBI
 Education: ENSH - BLIDA - Algiers
 Email: Ahmed.Azibi@ensh.dz
-GitHub: ahmedazibi-bot
+
+Two apps from one code base: English (for everyone) and Arabic (with the scientific words in English).
 
 ## Content
-All lessons and exam questions live in `assets/courses.json`.
-After editing it, run `python tools/make_pdfs.py` (needs `pip install reportlab`) to rebuild the PDFs.
+Sources live in `content/` (base_en.json, ar_overrides.json, toolkit.json).
+`python tools/build_content.py` creates assets/courses_*.json and the PDFs.
 
-## Get the APK
-Push to GitHub, open the Actions tab, run "Build APK", then download the `ALGO-LAPCP-apk` artifact.
+## APKs
+Push to GitHub, open Actions, run "Build APKs". Two artifacts: ALGO-LAPCP-en-apk and ALGO-LAPCP-ar-apk.

@@ -1,0 +1,319 @@
+[
+ {
+  "id": "d1",
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "بايثون للبيانات",
+  "title": "مصفوفات NumPy",
+  "icon": "data",
+  "summary": "المصفوفات العددية السريعة: أساس كل مكتبات البيانات.",
+  "lessons": [
+   {
+    "title": "لماذا NumPy؟",
+    "body": "NumPy هي المكتبة الأساسية للحسابات العددية في Python. الـ ndarray تحمل نوعاً واحداً من البيانات (dtype) وهي أسرع بكثير من الـ list العادية. الاستيراد المعتاد: import numpy as np.",
+    "code": "import numpy as np\na = np.array([3, 1, 4, 1, 5])\nprint(a.dtype)   # int64 on most systems\nprint(len(a))    # 5"
+   },
+   {
+    "title": "الشكل والفهرسة (Shape & Indexing)",
+    "body": "الـ shape تعطي حجم كل بُعد على شكل tuple. الفهرسة (indexing) تبدأ من 0. نستعمل a[start:stop] للقطع (slicing) والعنصر stop مستبعد، و m[row, col] للمصفوفات ثنائية الأبعاد. النقطتان : وحدهما تعنيان \"الكل\".",
+    "code": "m = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(m.shape)   # (2, 3)\nprint(m[1, 2])   # 6\nprint(m[:, 0])   # [1 4]\nprint(a[1:4])    # [1 4 1]"
+   },
+   {
+    "title": "العمليات الشعاعية (Vectorization)",
+    "body": "العمليات تُطبَّق على كل العناصر دفعة واحدة بدون حلقة (loop). المقارنة تنتج قناعاً منطقياً (boolean mask) نستعمله لتصفية المصفوفة.",
+    "code": "print(a * 2)       # [ 6  2  8  2 10]\nmask = a > 2\nprint(mask)         # [ True False  True False  True]\nprint(a[mask])      # [3 4 5]"
+   },
+   {
+    "title": "التجميعات والمحور (Aggregations & axis)",
+    "body": "الدوال sum وmean وmin وmax وstd تلخّص المصفوفة. في 2D: axis=0 يعمل على الأعمدة (من الأعلى للأسفل) و axis=1 يعمل على الأسطر. الدالة np.std تستعمل ddof=0 (الانحراف المعياري للمجتمع population) افتراضياً.",
+    "code": "print(a.mean())          # 2.8\nprint(m.sum(axis=0))     # [5 7 9]\nprint(m.sum(axis=1))     # [ 6 15]"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "ما هو الاسم المستعار المعتاد عند استيراد NumPy؟",
+    "answer": 0,
+    "why": "العُرف هو import numpy as np.",
+    "options": [
+     "np",
+     "num",
+     "npy",
+     "numpy_lib"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "m = np.array([[1,2,3],[4,5,6]]). ما قيمة m.shape؟",
+    "answer": 1,
+    "why": "سطران و3 أعمدة.",
+    "options": [
+     "(3, 2)",
+     "(2, 3)",
+     "(6,)",
+     "(2, 3, 1)"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: m = np.array([[1,2,3],[4,5,6]]). ماذا يعيد m[1, 2]؟",
+    "answer": [
+     "6"
+    ],
+    "why": "السطر رقم 1 هو الثاني والعمود رقم 2 هو الثالث: القيمة 6."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: a = np.array([3,1,4,1,5]). ماذا يعيد a[a > 2].sum()؟",
+    "answer": [
+     "12"
+    ],
+    "why": "القناع يُبقي 3 و4 و5 ومجموعها 12."
+   },
+   {
+    "type": "mcq",
+    "q": "بالنسبة لـ m أعلاه، ما هو m.sum(axis=0)؟",
+    "answer": 0,
+    "why": "axis=0 يجمع كل عمود: 1+4 و2+5 و3+6.",
+    "options": [
+     "[5 7 9]",
+     "[ 6 15]",
+     "21",
+     "[1 2 3]"
+    ]
+   },
+   {
+    "type": "tf",
+    "q": "مصفوفة NumPy لها نوع بيانات (dtype) واحد لكل عناصرها.",
+    "answer": true,
+    "why": "القيم المختلطة تُحوَّل إلى نوع مشترك."
+   },
+   {
+    "type": "tf",
+    "q": "الدالة np.std تقسم على n-1 افتراضياً.",
+    "answer": false,
+    "why": "القيمة الافتراضية ddof=0 أي تقسم على n."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: ما قيمة np.array([3,1,4,1,5]).mean()؟",
+    "answer": [
+     "2.8"
+    ],
+    "why": "14 / 5 = 2.8."
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "بايثون للبيانات",
+  "title": "pandas: ‏Series و DataFrame",
+  "icon": "data",
+  "summary": "الجداول في Python: اختيار وتصفية وترتيب وتجميع.",
+  "lessons": [
+   {
+    "title": "‏Series و DataFrame",
+    "body": "الـ Series هي عمود واحد له فهرس (index). الـ DataFrame جدول من أعمدة تتشارك نفس فهرس الأسطر. نبدأ دائماً بفحص البيانات: head وshape وdtypes وinfo.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"name\": [\"Sara\", \"Omar\", \"Lina\"],\n  \"age\": [23, 31, 27],\n  \"city\": [\"Blida\", \"Algiers\", \"Oran\"]})\nprint(df.shape)   # (3, 3)\nprint(df.head())\ndf.info()"
+   },
+   {
+    "title": "اختيار البيانات (Selecting)",
+    "body": "df[\"age\"] تعطي Series و df[[\"name\",\"age\"]] تعطي DataFrame. الدالة loc تختار بالتسميات (labels) و iloc تختار بالمواقع الرقمية (positions). الشرط المنطقي يصفّي الأسطر.",
+    "code": "print(df.loc[0, \"name\"])   # Sara\nprint(df.iloc[1, 1])       # 31\nadults = df[df[\"age\"] > 25]\nprint(len(adults))         # 2"
+   },
+   {
+    "title": "أعمدة جديدة والترتيب",
+    "body": "لإنشاء عمود جديد: df[\"col\"] = expression. الدالة sort_values تعيد DataFrame مرتباً جديداً ولا تغيّر df إلا إذا أسندنا النتيجة.",
+    "code": "df[\"age_next\"] = df[\"age\"] + 1\ndf2 = df.sort_values(\"age\", ascending=False)\nprint(df2[\"name\"].tolist())  # ['Omar', 'Lina', 'Sara']"
+   },
+   {
+    "title": "الملخصات و groupby",
+    "body": "الدالة describe تعطي count وmean وstd وmin والربيعيات وmax للأعمدة الرقمية. و value_counts تعدّ كل قيمة مختلفة. و groupby تقسم الأسطر حسب مفتاح ثم نجمّع كل مجموعة.",
+    "code": "print(df.describe())\nprint(df[\"city\"].value_counts())\nprint(df.groupby(\"city\")[\"age\"].mean())"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "ماذا تعيد df.shape؟",
+    "answer": 1,
+    "why": "الـ shape هي tuple على شكل (عدد الأسطر، عدد الأعمدة).",
+    "options": [
+     "قائمة أسماء الأعمدة",
+     "tuple على شكل (أسطر، أعمدة)",
+     "عدد الخلايا فقط",
+     "DataFrame"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: بالجدول أعلاه، ماذا تعيد df.iloc[1, 1]؟",
+    "answer": [
+     "31"
+    ],
+    "why": "السطر رقم 1 هو Omar والعمود رقم 1 هو age: القيمة 31."
+   },
+   {
+    "type": "mcq",
+    "q": "ما الفرق بين loc و iloc؟",
+    "answer": 0,
+    "why": "loc تعتمد على التسميات (labels) و iloc تعتمد على المواقع الرقمية.",
+    "options": [
+     "loc بالتسميات و iloc بالمواقع الرقمية",
+     "loc للأعمدة و iloc للأسطر",
+     "هما متطابقتان",
+     "iloc تعمل على Series فقط"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: كم سطراً في df[df[\"age\"] > 25]؟ (الأعمار 23 و31 و27)",
+    "answer": [
+     "2"
+    ],
+    "why": "31 و27 أكبر من 25."
+   },
+   {
+    "type": "tf",
+    "q": "التعبير df[\"age\"] يعيد Series.",
+    "answer": true,
+    "why": "قوسان مربعان واحد باسم واحد يعطيان Series."
+   },
+   {
+    "type": "tf",
+    "q": "الدالة df.sort_values(\"age\") تغيّر df نفسه افتراضياً.",
+    "answer": false,
+    "why": "تعيد DataFrame جديداً إلا إذا أسندنا النتيجة."
+   },
+   {
+    "type": "mcq",
+    "q": "أي دالة تعطي count وmean وstd وmin وmax للأعمدة الرقمية؟",
+    "answer": 0,
+    "why": "describe() تلخّص الأعمدة الرقمية.",
+    "options": [
+     "describe()",
+     "info()",
+     "head()",
+     "shape"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "ماذا تعيد df[\"city\"].value_counts()؟",
+    "answer": 0,
+    "why": "تعدّ كل قيمة مختلفة في العمود.",
+    "options": [
+     "عدد مرات ظهور كل مدينة",
+     "أطول اسم مدينة",
+     "متوسط المدن",
+     "DataFrame مرتب لكل الأعمدة"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "بايثون للبيانات",
+  "title": "قراءة البيانات وتنظيفها",
+  "icon": "data",
+  "summary": "تحميل الملفات ومعالجة القيم المفقودة والمكررة والشاذة.",
+  "lessons": [
+   {
+    "title": "قراءة الملفات وكتابتها",
+    "body": "الدالة pd.read_csv تحمّل ملف CSV و read_json وread_excel لباقي الصيغ. خيارات مفيدة: sep وheader وusecols وdtype وparse_dates. للحفظ نستعمل to_csv مع index=False حتى لا يُكتب الفهرس كعمود.",
+    "code": "df = pd.read_csv(\"data.csv\", sep=\",\", parse_dates=[\"date\"])\ndf.to_csv(\"clean.csv\", index=False)"
+   },
+   {
+    "title": "القيم المفقودة (Missing values)",
+    "body": "القيم المفقودة تظهر على شكل NaN. الأمر isna().sum() يعدّها لكل عمود. الدالة dropna() تحذف الأسطر التي فيها قيمة مفقودة و fillna(value) تعوّضها مثلاً بالمتوسط mean أو الوسيط median.",
+    "code": "s = pd.Series([4, None, 6])\nprint(s.isna().sum())        # 1\nprint(s.fillna(s.mean()))    # 4.0, 5.0, 6.0"
+   },
+   {
+    "title": "التكرارات وأنواع البيانات",
+    "body": "الدالة duplicated().sum() تعدّ الأسطر المكررة و drop_duplicates() تحذفها. نصلح الأنواع بـ astype و pd.to_numeric(errors=\"coerce\") (القيم الخاطئة تصبح NaN) و pd.to_datetime. وننظّف النصوص بدوال .str.",
+    "code": "s = pd.Series([\"12\", \"x\", \"30\"])\nprint(pd.to_numeric(s, errors=\"coerce\"))  # 12.0, NaN, 30.0\nnames = pd.Series([\"  sara \", \"OMAR\"])\nprint(names.str.strip().str.title().tolist())  # ['Sara', 'Omar']"
+   },
+   {
+    "title": "القيم الشاذة والتحقق (Outliers & validation)",
+    "body": "قاعدة IQR: ‏IQR = Q3 - Q1. القيمة شاذة (outlier) إذا كانت أقل من Q1 - 1.5 x IQR أو أكبر من Q3 + 1.5 x IQR. نتحقق من المجالات بالشروط، وندمج الشروط بـ & و | مع وضع كل شرط بين قوسين.",
+    "code": "q1, q3 = df[\"age\"].quantile([0.25, 0.75])\niqr = q3 - q1\nok = df[(df[\"age\"] >= q1 - 1.5*iqr) & (df[\"age\"] <= q3 + 1.5*iqr)]"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "أي دالة تقرأ ملف CSV إلى DataFrame؟",
+    "answer": 1,
+    "why": "الدالة المعتمدة هي pd.read_csv.",
+    "options": [
+     "pd.open_csv",
+     "pd.read_csv",
+     "pd.load_table_csv",
+     "pd.csv()"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: s = pd.Series([4, None, 6]). ماذا تعيد s.isna().sum()؟",
+    "answer": [
+     "1"
+    ],
+    "why": "توجد قيمة مفقودة واحدة فقط."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: s = pd.Series([4, None, 6]). ما القيمة التي تعوّض NaN في s.fillna(s.mean())؟",
+    "answer": [
+     "5",
+     "5.0"
+    ],
+    "why": "المتوسط يتجاهل NaN: ‏(4 + 6) / 2 = 5."
+   },
+   {
+    "type": "tf",
+    "q": "الدالة dropna() تحذف الأسطر التي فيها قيمة مفقودة افتراضياً.",
+    "answer": true,
+    "why": "الافتراضي هو حذف أي سطر فيه NaN واحدة على الأقل."
+   },
+   {
+    "type": "mcq",
+    "q": "أي استدعاء يحوّل \"12\" و\"x\" و\"30\" إلى 12 وNaN و30؟",
+    "answer": 0,
+    "why": "الخيار errors=\"coerce\" يحوّل القيم غير الصالحة إلى NaN.",
+    "options": [
+     "pd.to_numeric(s, errors=\"coerce\")",
+     "s.astype(int)",
+     "s.fillna(0)",
+     "s.str.title()"
+    ]
+   },
+   {
+    "type": "tf",
+    "q": "الدالة to_csv تكتب الفهرس كعمود إلا إذا مررنا index=False.",
+    "answer": true,
+    "why": "لهذا يشيع استعمال index=False."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: Q1 = 10 و Q3 = 20. ما هو الحد الأعلى للقيم الشاذة Q3 + 1.5 x IQR؟",
+    "answer": [
+     "35"
+    ],
+    "why": "‏IQR = 10 إذن 20 + 1.5 x 10 = 35."
+   },
+   {
+    "type": "mcq",
+    "q": "كيف ندمج شرطين عند تصفية DataFrame؟",
+    "answer": 1,
+    "why": "نستعمل & أو | مع قوسين حول كل شرط.",
+    "options": [
+     "(a > 1) and (b < 5)",
+     "(a > 1) & (b < 5)",
+     "(a > 1) && (b < 5)",
+     "a > 1 + b < 5"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,2117 @@
+[
+ {
+  "id": "c1",
+  "title": "What is an algorithm?",
+  "icon": "lightbulb",
+  "summary": "Think in steps before you code.",
+  "lessons": [
+   {
+    "title": "Definition",
+    "body": "An algorithm is a finite, ordered sequence of unambiguous instructions that solves a problem. Every algorithm takes inputs, produces outputs, and must end after a finite number of steps.",
+    "code": ""
+   },
+   {
+    "title": "Good algorithm checklist",
+    "body": "A good algorithm is: finite (it stops), precise (each step has one meaning), effective (each step is doable) and general (it solves a family of problems, not one case).",
+    "code": ""
+   },
+   {
+    "title": "Structure of pseudocode",
+    "body": "Pseudocode is the language used to write algorithms before choosing a programming language. Every algorithm has a name, a declaration part and a body between Begin and End.",
+    "code": "Algorithm Hello\nBegin\n  Write(\"Hello, world\")\nEnd"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "An algorithm may run forever and still be correct.",
+    "answer": false,
+    "why": "An algorithm must be finite: it has to stop."
+   },
+   {
+    "type": "mcq",
+    "q": "Which keyword opens the body of an algorithm?",
+    "options": [
+     "Var",
+     "Begin",
+     "End",
+     "Write"
+    ],
+    "answer": 1,
+    "why": "The body starts with Begin and finishes with End."
+   },
+   {
+    "type": "tf",
+    "q": "Pseudocode depends on one specific programming language.",
+    "answer": false,
+    "why": "Pseudocode is language-independent."
+   },
+   {
+    "type": "mcq",
+    "q": "Which is NOT a property of a good algorithm?",
+    "options": [
+     "Finite",
+     "Precise",
+     "Ambiguous",
+     "Effective"
+    ],
+    "answer": 2,
+    "why": "Each instruction must be unambiguous."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: How many times does this print?\nBegin\n  Write(\"A\")\n  Write(\"B\")\n  Write(\"A\")\nEnd\nType the number of times the letter A is printed.",
+    "answer": [
+     "2"
+    ],
+    "why": "A is written on lines 1 and 3, so 2 times."
+   }
+  ],
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "c2",
+  "title": "Variables, types and I/O",
+  "icon": "data",
+  "summary": "Store, read and display data.",
+  "lessons": [
+   {
+    "title": "Variables",
+    "body": "A variable is a named memory box that holds a value. You declare it with a name and a type in the Var section, then assign values with the arrow symbol.",
+    "code": "Var age : Integer\nBegin\n  age <- 19\nEnd"
+   },
+   {
+    "title": "Basic types",
+    "body": "Integer holds whole numbers, Real holds decimals, Character holds one symbol, String holds text, Boolean holds True or False.",
+    "code": "Var x : Real\n    ok : Boolean\n    name : String"
+   },
+   {
+    "title": "Reading and writing",
+    "body": "Read(x) asks the user for a value and stores it in x. Write(x) displays the value of x. Operators: + - * / for arithmetic, DIV and MOD for integer quotient and remainder.",
+    "code": "Read(a)\nRead(b)\nWrite(a + b)\nWrite(a MOD b)"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which type stores True or False?",
+    "options": [
+     "Integer",
+     "Real",
+     "Boolean",
+     "String"
+    ],
+    "answer": 2,
+    "why": "Boolean values are True or False."
+   },
+   {
+    "type": "tf",
+    "q": "The instruction x <- 5 compares x with 5.",
+    "answer": false,
+    "why": "The arrow assigns a value; it does not compare."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: What does 17 MOD 5 give?",
+    "answer": [
+     "2"
+    ],
+    "why": "17 = 3 x 5 + 2, so the remainder is 2."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: What does 17 DIV 5 give?",
+    "answer": [
+     "3"
+    ],
+    "why": "DIV is the integer quotient: 17 DIV 5 = 3."
+   },
+   {
+    "type": "mcq",
+    "q": "Which instruction displays a value?",
+    "options": [
+     "Read",
+     "Write",
+     "Var",
+     "Begin"
+    ],
+    "answer": 1,
+    "why": "Write displays, Read gets input."
+   }
+  ],
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "c3",
+  "title": "Conditional structures",
+  "icon": "branch",
+  "summary": "Make your algorithm choose.",
+  "lessons": [
+   {
+    "title": "Simple condition",
+    "body": "If the condition is True, the block runs. Otherwise it is skipped.",
+    "code": "If (x > 0) Then\n  Write(\"positive\")\nEndIf"
+   },
+   {
+    "title": "Alternative",
+    "body": "Use Else to run another block when the condition is False. Exactly one of the two blocks runs.",
+    "code": "If (n MOD 2 = 0) Then\n  Write(\"even\")\nElse\n  Write(\"odd\")\nEndIf"
+   },
+   {
+    "title": "Multiple choice and logic",
+    "body": "Combine conditions with AND, OR, NOT. Use Case...Of when one variable has many possible values. Careful: = compares, <- assigns.",
+    "code": "If (a > 0) AND (b > 0) Then\n  Write(\"both positive\")\nEndIf"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "In If...Then...Else, both blocks can run in the same execution.",
+    "answer": false,
+    "why": "Exactly one block runs."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: x = 8. What is printed?\nIf (x MOD 2 = 0) Then Write(\"E\") Else Write(\"O\")\nType the letter.",
+    "answer": [
+     "E"
+    ],
+    "why": "8 MOD 2 = 0, so the condition is True."
+   },
+   {
+    "type": "mcq",
+    "q": "(5 > 3) AND (2 > 4) evaluates to:",
+    "options": [
+     "True",
+     "False",
+     "5",
+     "Error"
+    ],
+    "answer": 1,
+    "why": "AND needs both sides True; 2 > 4 is False."
+   },
+   {
+    "type": "mcq",
+    "q": "Which structure fits a variable with many fixed values (1 to 7 for days)?",
+    "options": [
+     "Case...Of",
+     "While",
+     "Read",
+     "Var"
+    ],
+    "answer": 0,
+    "why": "Case...Of selects between many values."
+   },
+   {
+    "type": "tf",
+    "q": "(5 > 3) OR (2 > 4) is True.",
+    "answer": true,
+    "why": "OR needs only one side True."
+   }
+  ],
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "c4",
+  "title": "Loops",
+  "icon": "loop",
+  "summary": "Repeat work without repeating code.",
+  "lessons": [
+   {
+    "title": "For loop",
+    "body": "Use For when you know how many times to repeat. The counter goes from start to end automatically.",
+    "code": "For i <- 1 To 5 Do\n  Write(i)\nEndFor"
+   },
+   {
+    "title": "While loop",
+    "body": "While tests the condition before each turn and may run zero times. Make sure something inside the loop changes the condition, or it never ends.",
+    "code": "s <- 0\nWhile (s < 10) Do\n  s <- s + 3\nEndWhile"
+   },
+   {
+    "title": "Repeat loop",
+    "body": "Repeat...Until tests after the turn, so it runs at least once. It stops when the condition becomes True.",
+    "code": "Repeat\n  Read(n)\nUntil (n > 0)"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which loop always runs at least once?",
+    "options": [
+     "For",
+     "While",
+     "Repeat...Until",
+     "None"
+    ],
+    "answer": 2,
+    "why": "Repeat tests its condition at the end."
+   },
+   {
+    "type": "tf",
+    "q": "A While loop whose condition never becomes False is an infinite loop.",
+    "answer": true,
+    "why": "That is exactly an infinite loop."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: What is the final value of s?\ns <- 0\nFor i <- 1 To 4 Do\n  s <- s + i\nEndFor",
+    "answer": [
+     "10"
+    ],
+    "why": "1 + 2 + 3 + 4 = 10."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: How many times does the loop body run?\ns <- 0\nWhile (s < 10) Do\n  s <- s + 3\nEndWhile",
+    "answer": [
+     "4"
+    ],
+    "why": "s goes 0, 3, 6, 9, 12: the body runs 4 times."
+   },
+   {
+    "type": "mcq",
+    "q": "You must repeat exactly 100 times. Best choice?",
+    "options": [
+     "For",
+     "Case",
+     "If",
+     "Read"
+    ],
+    "answer": 0,
+    "why": "For fits a known number of repetitions."
+   }
+  ],
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "c5",
+  "title": "Arrays",
+  "icon": "grid",
+  "summary": "Handle many values with one name.",
+  "lessons": [
+   {
+    "title": "Declaring arrays",
+    "body": "An array stores several values of the same type under one name. Each value is reached by its index. In this course the first index is 1.",
+    "code": "Var T : Array[1..5] of Integer"
+   },
+   {
+    "title": "Traversal",
+    "body": "Use a For loop to read, write or process every cell.",
+    "code": "For i <- 1 To 5 Do\n  Read(T[i])\nEndFor"
+   },
+   {
+    "title": "Classic patterns",
+    "body": "Sum: add every cell. Maximum: keep the best value seen so far, starting with T[1]. Search: stop when the value is found.",
+    "code": "max <- T[1]\nFor i <- 2 To 5 Do\n  If (T[i] > max) Then max <- T[i]\nEndFor"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "All cells of an array have the same type.",
+    "answer": true,
+    "why": "An array is homogeneous."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: T = [4, 9, 2, 7, 5]. What is the maximum found by the pattern above?",
+    "answer": [
+     "9"
+    ],
+    "why": "9 is the largest value."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: T = [4, 9, 2, 7, 5]. What is the sum of all cells?",
+    "answer": [
+     "27"
+    ],
+    "why": "4 + 9 + 2 + 7 + 5 = 27."
+   },
+   {
+    "type": "mcq",
+    "q": "With Array[1..5], which index is invalid?",
+    "options": [
+     "1",
+     "3",
+     "5",
+     "6"
+    ],
+    "answer": 3,
+    "why": "Valid indexes are 1 to 5."
+   },
+   {
+    "type": "mcq",
+    "q": "Which loop is natural to traverse an array?",
+    "options": [
+     "For",
+     "Case",
+     "Var",
+     "Write"
+    ],
+    "answer": 0,
+    "why": "The size is known, so For fits."
+   }
+  ],
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "c6",
+  "module": "Algorithms",
+  "title": "Functions and procedures",
+  "icon": "func",
+  "summary": "Split a problem into reusable pieces.",
+  "lessons": [
+   {
+    "title": "Why use them",
+    "body": "A function or procedure is a named block you write once and call many times. It makes algorithms shorter, easier to test and easier to read.",
+    "code": ""
+   },
+   {
+    "title": "Functions",
+    "body": "A function receives parameters and returns exactly one value with Return.",
+    "code": "Function Square(x : Integer) : Integer\nBegin\n  Return x * x\nEnd\n\nWrite(Square(4))   // 16"
+   },
+   {
+    "title": "Procedures",
+    "body": "A procedure does a job but returns no value. A parameter passed by reference (Var) lets the procedure modify the caller variable.",
+    "code": "Procedure Swap(Var a, b : Integer)\nVar t : Integer\nBegin\n  t <- a\n  a <- b\n  b <- t\nEnd"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "A function returns a value.",
+    "answer": true,
+    "why": "That is the difference with a procedure."
+   },
+   {
+    "type": "mcq",
+    "q": "Which one does NOT return a value?",
+    "options": [
+     "Function",
+     "Procedure",
+     "Both",
+     "Neither"
+    ],
+    "answer": 1,
+    "why": "A procedure performs actions only."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: Function Double(x) returns 2*x. What is Double(Double(3))?",
+    "answer": [
+     "12"
+    ],
+    "why": "Double(3)=6, Double(6)=12."
+   },
+   {
+    "type": "mcq",
+    "q": "A parameter passed by reference allows the procedure to:",
+    "options": [
+     "Read only",
+     "Modify the caller variable",
+     "Return two functions",
+     "Skip the call"
+    ],
+    "answer": 1,
+    "why": "By reference shares the real variable."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "p1",
+  "module": "Programming languages",
+  "title": "C language",
+  "icon": "code",
+  "summary": "Your first compiled language.",
+  "lessons": [
+   {
+    "title": "Structure of a C program",
+    "body": "Every C program starts in main. Lines end with a semicolon, blocks use braces, and C is case-sensitive. Include stdio.h to use printf and scanf.",
+    "code": "#include <stdio.h>\nint main() {\n  printf(\"Hello\\n\");\n  return 0;\n}"
+   },
+   {
+    "title": "Variables and input/output",
+    "body": "Types: int, float, char. Format codes: %d for int, %f for float, %c for char. scanf needs the address of the variable, written with &.",
+    "code": "int a;\nscanf(\"%d\", &a);\nprintf(\"Double = %d\\n\", a * 2);"
+   },
+   {
+    "title": "Conditions and loops",
+    "body": "The same ideas as algorithms, with C syntax: if/else, for, while. Conditions go in parentheses and blocks in braces.",
+    "code": "for (int i = 1; i <= 5; i++) {\n  if (i % 2 == 0) printf(\"%d \", i);\n}"
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "Every simple C statement ends with a semicolon.",
+    "answer": true,
+    "why": "Yes: a missing semicolon is a classic compile error."
+   },
+   {
+    "type": "mcq",
+    "q": "Format code for an int in printf is:",
+    "options": [
+     "%f",
+     "%c",
+     "%d",
+     "%s"
+    ],
+    "answer": 2,
+    "why": "%d prints an int."
+   },
+   {
+    "type": "mcq",
+    "q": "In scanf(\"%d\", &a), the & means:",
+    "options": [
+     "Logical AND",
+     "Address of a",
+     "Pointer to main",
+     "Comment"
+    ],
+    "answer": 1,
+    "why": "scanf stores the value at the address of a."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: int x = 7 / 2; printf(\"%d\", x); prints?",
+    "answer": [
+     "3"
+    ],
+    "why": "Integer division gives 3."
+   },
+   {
+    "type": "tf",
+    "q": "In C, Main and main are the same name.",
+    "answer": false,
+    "why": "C is case-sensitive."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "p2",
+  "module": "Programming languages",
+  "title": "C++ language",
+  "icon": "code",
+  "summary": "C plus objects and a friendlier I/O.",
+  "lessons": [
+   {
+    "title": "Hello C++",
+    "body": "C++ uses streams: cout to display and cin to read. Include iostream and use the std namespace.",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n  int a;\n  cin >> a;\n  cout << a * 2 << endl;\n  return 0;\n}"
+   },
+   {
+    "title": "What C++ adds to C",
+    "body": "C++ keeps C and adds: bool, string, references, function overloading, and classes. cin and cout need no format codes and no &.",
+    "code": ""
+   },
+   {
+    "title": "Classes and objects",
+    "body": "A class groups data and the functions that work on it. An object is one instance of a class.",
+    "code": "class Student {\n public:\n  string name;\n  void hello() { cout << name; }\n};\nStudent s;\ns.name = \"Amine\";\ns.hello();"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which object displays output in C++?",
+    "options": [
+     "printf",
+     "cout",
+     "cin",
+     "echo"
+    ],
+    "answer": 1,
+    "why": "cout writes to the console."
+   },
+   {
+    "type": "tf",
+    "q": "C++ adds classes and objects to C.",
+    "answer": true,
+    "why": "Object-oriented programming is the main addition."
+   },
+   {
+    "type": "mcq",
+    "q": "Which header gives cin and cout?",
+    "options": [
+     "stdio.h",
+     "iostream",
+     "string.h",
+     "math.h"
+    ],
+    "answer": 1,
+    "why": "iostream provides the streams."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: int a = 5; cout << a + 1; prints?",
+    "answer": [
+     "6"
+    ],
+    "why": "5 + 1 = 6."
+   },
+   {
+    "type": "tf",
+    "q": "cin needs & before the variable, like scanf.",
+    "answer": false,
+    "why": "cin >> a works without &."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "p3",
+  "module": "Programming languages",
+  "title": "Python",
+  "icon": "code",
+  "summary": "Short, readable code for data and scripts.",
+  "lessons": [
+   {
+    "title": "Syntax",
+    "body": "Python uses indentation instead of braces, has no semicolons, and does not need type declarations: the type comes from the value.",
+    "code": "x = 10\nif x > 5:\n    print(\"big\")"
+   },
+   {
+    "title": "Input and output",
+    "body": "print displays values. input always returns a string, so convert it with int() or float().",
+    "code": "n = int(input(\"n = \"))\nprint(n * 2)"
+   },
+   {
+    "title": "Loops and lists",
+    "body": "range(1, n + 1) gives 1 to n. A list holds many values and len() gives its size.",
+    "code": "t = [4, 9, 2]\nfor v in t:\n    print(v)\nprint(len(t))   # 3"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Python marks code blocks with:",
+    "options": [
+     "Braces",
+     "Indentation",
+     "Semicolons",
+     "begin/end"
+    ],
+    "answer": 1,
+    "why": "Consistent indentation is required."
+   },
+   {
+    "type": "tf",
+    "q": "input() returns a string.",
+    "answer": true,
+    "why": "Convert it with int() for numbers."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: how many values does range(1, 4) produce?",
+    "answer": [
+     "3"
+    ],
+    "why": "1, 2 and 3."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: len([4, 9, 2]) equals?",
+    "answer": [
+     "3"
+    ],
+    "why": "The list has 3 elements."
+   },
+   {
+    "type": "tf",
+    "q": "Python needs you to declare a variable type before using it.",
+    "answer": false,
+    "why": "Types are dynamic."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s1",
+  "module": "Statistics & probability",
+  "title": "Generalities and basic notions",
+  "icon": "chart",
+  "summary": "Population, sample and types of variables.",
+  "lessons": [
+   {
+    "title": "Vocabulary",
+    "body": "The population is the whole set studied, an individual is one element, and a sample is a subset used to learn about the population. Descriptive statistics summarise data; inferential statistics draw conclusions about a population from a sample.",
+    "code": ""
+   },
+   {
+    "title": "Types of variables",
+    "body": "Qualitative: nominal (eye colour) or ordinal (ranking, satisfaction level). Quantitative: discrete (counts, like children per family) or continuous (any value in an interval, like height).",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "A subset of the population that is actually studied is a:",
+    "options": [
+     "Sample",
+     "Variable",
+     "Mode",
+     "Class"
+    ],
+    "answer": 0,
+    "why": "That is the definition of a sample."
+   },
+   {
+    "type": "tf",
+    "q": "Number of children per family is a continuous variable.",
+    "answer": false,
+    "why": "It is a count, so discrete."
+   },
+   {
+    "type": "tf",
+    "q": "Height is a continuous variable.",
+    "answer": true,
+    "why": "It can take any value in an interval."
+   },
+   {
+    "type": "mcq",
+    "q": "Finishing position in a race (1st, 2nd, 3rd) is:",
+    "options": [
+     "Quantitative continuous",
+     "Qualitative ordinal",
+     "Qualitative nominal",
+     "Quantitative discrete"
+    ],
+    "answer": 1,
+    "why": "Ordered categories are ordinal."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s2",
+  "module": "Statistics & probability",
+  "title": "Data representation",
+  "icon": "chart",
+  "summary": "Frequency tables and charts.",
+  "lessons": [
+   {
+    "title": "Frequency table",
+    "body": "Absolute frequency n_i is the count of a value. Relative frequency f_i = n_i / N. The cumulative frequency adds up frequencies in order. The sum of all f_i is 1.",
+    "code": ""
+   },
+   {
+    "title": "Choosing a chart",
+    "body": "Bar chart: qualitative or discrete data. Histogram: continuous data grouped in classes. Pie chart: shares of a whole, where each angle is f_i x 360 degrees.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: N = 50 and n_i = 10. What is f_i? (decimal)",
+    "answer": [
+     "0.2",
+     "20%",
+     "20"
+    ],
+    "why": "10 / 50 = 0.2."
+   },
+   {
+    "type": "mcq",
+    "q": "Which chart suits continuous data grouped in classes?",
+    "options": [
+     "Pie chart",
+     "Histogram",
+     "Bar chart of names",
+     "Table only"
+    ],
+    "answer": 1,
+    "why": "Histograms show classes of continuous values."
+   },
+   {
+    "type": "tf",
+    "q": "The sum of all relative frequencies is 1.",
+    "answer": true,
+    "why": "They add up to 100% of the data."
+   },
+   {
+    "type": "mcq",
+    "q": "In a pie chart, 25% of the data has an angle of:",
+    "options": [
+     "25",
+     "45",
+     "90",
+     "180"
+    ],
+    "answer": 2,
+    "why": "0.25 x 360 = 90 degrees."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s3",
+  "module": "Statistics & probability",
+  "title": "Position parameters",
+  "icon": "chart",
+  "summary": "Mean, median and mode.",
+  "lessons": [
+   {
+    "title": "Mean",
+    "body": "The mean is the sum of the values divided by their number: mean = (x1 + ... + xn) / n. It is sensitive to extreme values.",
+    "code": ""
+   },
+   {
+    "title": "Median and mode",
+    "body": "The median splits the sorted data in two halves: the middle value if n is odd, the average of the two middle values if n is even. The mode is the most frequent value.",
+    "code": "Data: 2, 4, 4, 6, 9\nmean   = 25 / 5 = 5\nmedian = 4\nmode   = 4"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: mean of 2, 4, 4, 6, 9?",
+    "answer": [
+     "5"
+    ],
+    "why": "25 / 5 = 5."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: median of 2, 4, 4, 6, 9?",
+    "answer": [
+     "4"
+    ],
+    "why": "The middle value of the sorted list is 4."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: mode of 2, 4, 4, 6, 9?",
+    "answer": [
+     "4"
+    ],
+    "why": "4 appears twice."
+   },
+   {
+    "type": "mcq",
+    "q": "Median of 1, 3, 5, 7?",
+    "options": [
+     "3",
+     "4",
+     "5",
+     "16"
+    ],
+    "answer": 1,
+    "why": "(3 + 5) / 2 = 4."
+   },
+   {
+    "type": "tf",
+    "q": "The mean is more affected by extreme values than the median.",
+    "answer": true,
+    "why": "The median resists outliers."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s4",
+  "module": "Statistics & probability",
+  "title": "Dispersion parameters",
+  "icon": "chart",
+  "summary": "How spread out are the data?",
+  "lessons": [
+   {
+    "title": "Range and variance",
+    "body": "Range = max - min. Variance = average of the squared gaps to the mean: Var = (1/n) x sum of (xi - mean)^2.",
+    "code": ""
+   },
+   {
+    "title": "Standard deviation",
+    "body": "The standard deviation is the square root of the variance and has the same unit as the data.",
+    "code": "Data: 2, 4, 6, 8   mean = 5\nVar = (9 + 1 + 1 + 9) / 4 = 5\nStd dev = sqrt(5) = 2.24"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: range of 3, 9, 5, 12?",
+    "answer": [
+     "9"
+    ],
+    "why": "12 - 3 = 9."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: variance (population) of 2, 4, 6, 8?",
+    "answer": [
+     "5"
+    ],
+    "why": "(9+1+1+9)/4 = 5."
+   },
+   {
+    "type": "mcq",
+    "q": "The standard deviation is:",
+    "options": [
+     "The square of the variance",
+     "The square root of the variance",
+     "The mean of the data",
+     "The range divided by 2"
+    ],
+    "answer": 1,
+    "why": "sd = sqrt(variance)."
+   },
+   {
+    "type": "tf",
+    "q": "A variance can be negative.",
+    "answer": false,
+    "why": "It is an average of squares, so never negative."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s5",
+  "module": "Statistics & probability",
+  "title": "Bivariate descriptive statistics",
+  "icon": "chart",
+  "summary": "Two variables, one relationship.",
+  "lessons": [
+   {
+    "title": "Scatter plot and correlation",
+    "body": "A scatter plot shows pairs (x, y). The correlation coefficient r is always between -1 and 1: near 1 is a strong positive link, near -1 a strong negative link, near 0 no linear link.",
+    "code": ""
+   },
+   {
+    "title": "Linear regression",
+    "body": "The regression line y = a x + b predicts y from x. The slope is a = cov(x, y) / Var(x), and the line passes through the point of the two means.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "The correlation coefficient r lies between:",
+    "options": [
+     "0 and 1",
+     "-1 and 1",
+     "-10 and 10",
+     "0 and 100"
+    ],
+    "answer": 1,
+    "why": "|r| never exceeds 1."
+   },
+   {
+    "type": "tf",
+    "q": "r = 0.95 indicates a strong positive linear relation.",
+    "answer": true,
+    "why": "Close to +1 means strong and positive."
+   },
+   {
+    "type": "mcq",
+    "q": "The slope of the regression line is:",
+    "options": [
+     "cov(x,y) / Var(x)",
+     "Var(x) / cov(x,y)",
+     "mean(y)",
+     "r + 1"
+    ],
+    "answer": 0,
+    "why": "a = cov(x, y) / Var(x)."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: y = 2x + 1. What is y when x = 3?",
+    "answer": [
+     "7"
+    ],
+    "why": "2 x 3 + 1 = 7."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s6",
+  "module": "Statistics & probability",
+  "title": "Combinatorics",
+  "icon": "chart",
+  "summary": "Count without listing.",
+  "lessons": [
+   {
+    "title": "Factorial and permutations",
+    "body": "n! = n x (n-1) x ... x 1, and 0! = 1. There are n! ways to order n different objects.",
+    "code": ""
+   },
+   {
+    "title": "Arrangements and combinations",
+    "body": "Arrangements (order matters): A(n,p) = n! / (n-p)!. Combinations (order does not matter): C(n,p) = n! / (p! (n-p)!).",
+    "code": "C(5,2) = 5! / (2! x 3!) = 10\nA(5,2) = 5 x 4 = 20"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: 5! = ?",
+    "answer": [
+     "120"
+    ],
+    "why": "5x4x3x2x1 = 120."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: C(5,2) = ?",
+    "answer": [
+     "10"
+    ],
+    "why": "120 / (2 x 6) = 10."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: A(5,2) = ?",
+    "answer": [
+     "20"
+    ],
+    "why": "5 x 4 = 20."
+   },
+   {
+    "type": "mcq",
+    "q": "When order matters you use:",
+    "options": [
+     "Combinations",
+     "Arrangements",
+     "Mean",
+     "Median"
+    ],
+    "answer": 1,
+    "why": "Arrangements count ordered choices."
+   },
+   {
+    "type": "tf",
+    "q": "C(n,0) = 1.",
+    "answer": true,
+    "why": "There is exactly one way to choose nothing."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s7",
+  "module": "Statistics & probability",
+  "title": "Random variables",
+  "icon": "chart",
+  "summary": "Probability and expectation.",
+  "lessons": [
+   {
+    "title": "Probability basics",
+    "body": "A probability is a number between 0 and 1. The probabilities of all outcomes add up to 1. For equally likely outcomes, P(A) = favourable cases / possible cases.",
+    "code": ""
+   },
+   {
+    "title": "Discrete random variable",
+    "body": "A random variable X takes values x_i with probabilities p_i. Expectation: E(X) = sum of x_i p_i. Variance: Var(X) = E(X^2) - E(X)^2.",
+    "code": "Fair die: E(X) = (1+2+3+4+5+6)/6 = 3.5"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: P(heads) for a fair coin? (decimal)",
+    "answer": [
+     "0.5",
+     "1/2",
+     "50%"
+    ],
+    "why": "Two equally likely outcomes."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: X = 0 with p = 0.5 and X = 10 with p = 0.5. E(X)?",
+    "answer": [
+     "5"
+    ],
+    "why": "0 x 0.5 + 10 x 0.5 = 5."
+   },
+   {
+    "type": "tf",
+    "q": "The probabilities of all values of X add up to 1.",
+    "answer": true,
+    "why": "Something must happen."
+   },
+   {
+    "type": "mcq",
+    "q": "E(X) for a fair die is:",
+    "options": [
+     "3",
+     "3.5",
+     "4",
+     "6"
+    ],
+    "answer": 1,
+    "why": "21 / 6 = 3.5."
+   },
+   {
+    "type": "tf",
+    "q": "A probability can be 1.5.",
+    "answer": false,
+    "why": "Probabilities stay between 0 and 1."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s8",
+  "module": "Statistics & probability",
+  "title": "Sampling and estimation",
+  "icon": "chart",
+  "summary": "Learn about a population from a sample.",
+  "lessons": [
+   {
+    "title": "Sampling",
+    "body": "A random sample gives every individual the same chance of being picked. A biased sample (for example only volunteers) gives misleading results. The sample mean estimates the population mean.",
+    "code": ""
+   },
+   {
+    "title": "Standard error and confidence interval",
+    "body": "Standard error = sigma / sqrt(n): it shrinks as n grows. A 95% confidence interval is mean +/- 1.96 x standard error.",
+    "code": "sigma = 10, n = 25  ->  SE = 10 / 5 = 2"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "The z value for a 95% confidence interval is about:",
+    "options": [
+     "1.00",
+     "1.65",
+     "1.96",
+     "2.58"
+    ],
+    "answer": 2,
+    "why": "z = 1.96 for 95%."
+   },
+   {
+    "type": "tf",
+    "q": "A larger sample gives a smaller standard error.",
+    "answer": true,
+    "why": "SE = sigma / sqrt(n) decreases when n grows."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: sigma = 10 and n = 25. Standard error?",
+    "answer": [
+     "2"
+    ],
+    "why": "10 / sqrt(25) = 2."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: mean = 50 and SE = 2. Upper bound of the 95% interval (use 1.96)?",
+    "answer": [
+     "53.92",
+     "53.9",
+     "54"
+    ],
+    "why": "50 + 1.96 x 2 = 53.92."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "s9",
+  "module": "Statistics & probability",
+  "title": "Hypothesis tests",
+  "icon": "chart",
+  "summary": "Decide with data, carefully.",
+  "lessons": [
+   {
+    "title": "H0, H1 and alpha",
+    "body": "H0 (null hypothesis) says there is no effect or difference. H1 is the alternative. The significance level alpha (often 0.05) is the risk of wrongly rejecting H0 that you accept.",
+    "code": ""
+   },
+   {
+    "title": "Decision and errors",
+    "body": "Compute the p-value. If p < alpha, reject H0; otherwise do not reject it. Type I error: rejecting H0 when it is true. Type II error: keeping H0 when it is false.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "tf",
+    "q": "You reject H0 when the p-value is smaller than alpha.",
+    "answer": true,
+    "why": "That is the decision rule."
+   },
+   {
+    "type": "mcq",
+    "q": "A type I error is:",
+    "options": [
+     "Rejecting H0 when it is true",
+     "Keeping H0 when it is false",
+     "Computing the mean wrongly",
+     "Using a small sample"
+    ],
+    "answer": 0,
+    "why": "It is a false alarm."
+   },
+   {
+    "type": "mcq",
+    "q": "H0 usually states:",
+    "options": [
+     "There is an effect",
+     "There is no effect or no difference",
+     "The sample is biased",
+     "alpha = 1"
+    ],
+    "answer": 1,
+    "why": "H0 is the default no-effect claim."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: p = 0.03 and alpha = 0.05. Reject H0? (yes/no)",
+    "answer": [
+     "yes"
+    ],
+    "why": "0.03 < 0.05, so reject."
+   },
+   {
+    "type": "tf",
+    "q": "Not rejecting H0 proves that H0 is true.",
+    "answer": false,
+    "why": "It only means the data are not strong enough against it."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "t1",
+  "icon": "tools",
+  "title": "Meet the data scientist's toolbox",
+  "summary": "Which tool for which job.",
+  "lessons": [
+   {
+    "title": "The big picture",
+    "body": "A data scientist works in a loop: get data, clean it, explore it, build a model, then present the results. Each stage has a tool. You do not need every tool on day one: start with Colab or Jupyter and add the rest slowly.",
+    "code": ""
+   },
+   {
+    "title": "The tools and their jobs",
+    "body": "Python: the language. Jupyter and Colab: notebooks where code, results and notes live together. VS Code: a full editor for bigger projects. Git and GitHub: save versions and share your work. SQL and SQLite: store and query tables. Excel: a quick look at small data. Power BI and Tableau: dashboards. Kaggle: free datasets.",
+    "code": ""
+   },
+   {
+    "title": "Our order of work",
+    "body": "Colab, then installing Python, then Jupyter, VS Code, Git and GitHub, SQLite, dashboards, and finally a complete project that uses everything.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which tool runs Python in the browser with no installation?",
+    "options": [
+     "Google Colab",
+     "Git",
+     "SQLite",
+     "Power BI"
+    ],
+    "answer": 0,
+    "why": "Colab runs in your browser."
+   },
+   {
+    "type": "mcq",
+    "q": "Which pair saves project versions and shares them online?",
+    "options": [
+     "Excel and Tableau",
+     "Git and GitHub",
+     "pip and venv",
+     "Kaggle and Colab"
+    ],
+    "answer": 1,
+    "why": "Git tracks versions, GitHub hosts them online."
+   },
+   {
+    "type": "tf",
+    "q": "You must install every tool before writing your first Python line.",
+    "answer": false,
+    "why": "Start with Colab: nothing to install."
+   },
+   {
+    "type": "mcq",
+    "q": "A notebook is a file that mixes:",
+    "options": [
+     "Code, results and notes",
+     "Only images",
+     "Only databases",
+     "Only formulas"
+    ],
+    "answer": 0,
+    "why": "That is why notebooks suit data work."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "t2",
+  "icon": "tools",
+  "title": "Google Colab: code in 2 minutes",
+  "summary": "No installation needed.",
+  "lessons": [
+   {
+    "title": "Open Colab",
+    "body": "1. Open colab.research.google.com in your browser.\n2. Sign in with a Google account.\n3. Click New notebook.",
+    "code": ""
+   },
+   {
+    "title": "Cells",
+    "body": "A notebook is made of cells. A code cell runs Python: press Shift+Enter to run it. A text cell holds notes: use the + Text button. Runtime then Run all runs everything.",
+    "code": "print(\"Hello, data!\")\n2 + 3"
+   },
+   {
+    "title": "Load your own data",
+    "body": "Click the folder icon on the left, upload your CSV, then read it with pandas. Uploaded files disappear when the session ends, so save the notebook in Drive with File then Save.",
+    "code": "import pandas as pd\ndf = pd.read_csv(\"data.csv\")\ndf.head()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Shortcut to run a cell:",
+    "options": [
+     "Shift+Enter",
+     "Ctrl+Z",
+     "Alt+F4",
+     "Tab"
+    ],
+    "answer": 0,
+    "why": "Shift+Enter runs the cell."
+   },
+   {
+    "type": "tf",
+    "q": "Files uploaded to a Colab session stay there forever.",
+    "answer": false,
+    "why": "They vanish when the session ends."
+   },
+   {
+    "type": "mcq",
+    "q": "Which library reads a CSV file here?",
+    "options": [
+     "pandas",
+     "sqlite3",
+     "git",
+     "venv"
+    ],
+    "answer": 0,
+    "why": "pd.read_csv comes from pandas."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: type the method that shows the first 5 rows of df (with brackets).",
+    "answer": [
+     "head()",
+     "df.head()"
+    ],
+    "why": "df.head() shows the first 5 rows."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "t3",
+  "icon": "tools",
+  "title": "Install Python on your computer",
+  "summary": "Python, pip and virtual environments.",
+  "lessons": [
+   {
+    "title": "Download and install",
+    "body": "1. Go to python.org/downloads and click the Download Python button.\n2. Run the installer. On Windows, tick Add python.exe to PATH at the bottom of the first screen.\n3. Click Install Now and wait for Setup was successful.",
+    "code": ""
+   },
+   {
+    "title": "Check it works",
+    "body": "Open Command Prompt (Windows) or Terminal (Mac/Linux) and type the commands. A version number means success. If you see not recognized, reinstall and tick PATH.",
+    "code": "python --version\npip --version"
+   },
+   {
+    "title": "Libraries and virtual environments",
+    "body": "pip installs libraries. A virtual environment keeps each project libraries separate, which avoids version conflicts.",
+    "code": "pip install numpy pandas matplotlib\npython -m venv env\nenv\\Scripts\\activate        (Windows)\nsource env/bin/activate     (Mac/Linux)"
+   },
+   {
+    "title": "Alternative: Anaconda",
+    "body": "Download Anaconda Distribution from anaconda.com. It installs Python, Jupyter, pandas, NumPy and more in one go. It is heavy (several GB) but handy if pip gives you trouble.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which box must you tick in the Windows installer?",
+    "options": [
+     "Add python.exe to PATH",
+     "Install for gaming",
+     "Disable pip",
+     "Remove old files"
+    ],
+    "answer": 0,
+    "why": "PATH lets the terminal find python."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: type the command that shows your Python version.",
+    "answer": [
+     "python --version",
+     "python -v"
+    ],
+    "why": "python --version prints the version."
+   },
+   {
+    "type": "mcq",
+    "q": "pip is used to:",
+    "options": [
+     "Install libraries",
+     "Draw charts",
+     "Edit photos",
+     "Open Excel"
+    ],
+    "answer": 0,
+    "why": "pip downloads and installs packages."
+   },
+   {
+    "type": "tf",
+    "q": "A virtual environment keeps one project libraries separate from the others.",
+    "answer": true,
+    "why": "That prevents version conflicts."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "t4",
+  "icon": "tools",
+  "title": "Jupyter: your data notebook",
+  "summary": "Install it, launch it, use it well.",
+  "lessons": [
+   {
+    "title": "Install and launch",
+    "body": "JupyterLab is the modern interface. Install it with pip, then start it: your browser opens on a local address. Classic Jupyter Notebook works the same way with the command jupyter notebook.",
+    "code": "pip install jupyterlab\njupyter lab"
+   },
+   {
+    "title": "Working in a notebook",
+    "body": "Click Python 3 under Notebook to create a file. Use code cells for Python and Markdown cells for titles and notes. Run with Shift+Enter. Save with Ctrl+S: the file ends with .ipynb.",
+    "code": ""
+   },
+   {
+    "title": "Good habits",
+    "body": "One idea per cell. Explain with Markdown headings. Before sharing, choose Kernel then Restart and Run All to prove the notebook works from top to bottom. Keep data files in the same folder.",
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ndf.describe()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "Exercise: type the command that starts JupyterLab.",
+    "answer": [
+     "jupyter lab",
+     "jupyter-lab"
+    ],
+    "why": "jupyter lab launches it."
+   },
+   {
+    "type": "mcq",
+    "q": "A Jupyter notebook file ends with:",
+    "options": [
+     ".ipynb",
+     ".exe",
+     ".docx",
+     ".png"
+    ],
+    "answer": 0,
+    "why": "ipynb means interactive Python notebook."
+   },
+   {
+    "type": "tf",
+    "q": "Restart and Run All checks that a notebook works from top to bottom.",
+    "answer": true,
+    "why": "It removes hidden state from old runs."
+   },
+   {
+    "type": "mcq",
+    "q": "A Markdown cell is used for:",
+    "options": [
+     "Titles and notes",
+     "Running Python",
+     "Installing pip",
+     "Deleting data"
+    ],
+    "answer": 0,
+    "why": "Markdown holds formatted text."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "t5",
+  "icon": "tools",
+  "title": "VS Code for data projects",
+  "summary": "A real editor for bigger work.",
+  "lessons": [
+   {
+    "title": "Install",
+    "body": "Go to code.visualstudio.com, click Download, run the installer with the default options, then open VS Code.",
+    "code": ""
+   },
+   {
+    "title": "Extensions",
+    "body": "Click the Extensions icon (four squares) on the left. Search and install Python and Jupyter, both by Microsoft.",
+    "code": ""
+   },
+   {
+    "title": "Open a project and run code",
+    "body": "File then Open Folder. Press Ctrl+Shift+P, type Python: Select Interpreter and pick your environment. Create analysis.py and run it with the play button. A file ending in .ipynb opens as a notebook. The built-in terminal opens with Ctrl+backtick.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which extension adds Python support?",
+    "options": [
+     "Python (Microsoft)",
+     "Paint",
+     "Snake",
+     "Notes"
+    ],
+    "answer": 0,
+    "why": "It gives running, debugging and completion."
+   },
+   {
+    "type": "mcq",
+    "q": "Which shortcut opens the command palette?",
+    "options": [
+     "Ctrl+Shift+P",
+     "Ctrl+Q",
+     "Alt+Tab",
+     "F1+F2"
+    ],
+    "answer": 0,
+    "why": "It lets you type any command."
+   },
+   {
+    "type": "tf",
+    "q": "VS Code can open .ipynb notebooks with the Jupyter extension.",
+    "answer": true,
+    "why": "You can run cells inside the editor."
+   },
+   {
+    "type": "mcq",
+    "q": "Why select an interpreter?",
+    "options": [
+     "To tell VS Code which Python and libraries to run",
+     "To change the theme",
+     "To print the file",
+     "To rename the folder"
+    ],
+    "answer": 0,
+    "why": "Each environment has its own libraries."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "t6",
+  "icon": "tools",
+  "title": "Git and GitHub: save and share",
+  "summary": "Version control for your projects.",
+  "lessons": [
+   {
+    "title": "Install Git, meet GitHub",
+    "body": "Download Git from git-scm.com and install with defaults, then check it. GitHub is a website that stores Git projects online: create a free account at github.com.",
+    "code": "git --version"
+   },
+   {
+    "title": "Your first commit",
+    "body": "git add chooses what to save, and git commit saves a snapshot with a message.",
+    "code": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit init\ngit add .\ngit commit -m \"first version\""
+   },
+   {
+    "title": "Publish on GitHub",
+    "body": "On github.com click New repository and keep it empty. Copy its address, then connect and push. Add a README.md that explains your project: it is your shop window.",
+    "code": "git branch -M main\ngit remote add origin https://github.com/USER/REPO.git\ngit push -u origin main"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "git add . does what?",
+    "options": [
+     "Prepares all changes to be saved",
+     "Deletes the project",
+     "Uploads to GitHub",
+     "Installs Python"
+    ],
+    "answer": 0,
+    "why": "It stages the files for the next commit."
+   },
+   {
+    "type": "mcq",
+    "q": "Which command saves a snapshot?",
+    "options": [
+     "git commit",
+     "git view",
+     "git open",
+     "git copy"
+    ],
+    "answer": 0,
+    "why": "commit records the snapshot."
+   },
+   {
+    "type": "tf",
+    "q": "Git and GitHub are the same thing.",
+    "answer": false,
+    "why": "Git is a tool on your computer; GitHub is a website."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: type the command (two words) that sends commits to GitHub.",
+    "answer": [
+     "git push"
+    ],
+    "why": "git push uploads your commits."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "t7",
+  "icon": "tools",
+  "title": "Databases: SQL and SQLite",
+  "summary": "Ask questions to tables.",
+  "lessons": [
+   {
+    "title": "Why SQL",
+    "body": "Databases store data in tables. SQL (Structured Query Language) asks questions: SELECT picks columns, WHERE filters rows, GROUP BY groups them.",
+    "code": "SELECT city, COUNT(*)\nFROM customers\nWHERE age > 18\nGROUP BY city;"
+   },
+   {
+    "title": "DB Browser for SQLite",
+    "body": "Download it free from sqlitebrowser.org and install it. Choose New Database and save the file, then Create Table. Use the Browse Data tab to see rows and Execute SQL to run queries. Press Ctrl+S to write changes.",
+    "code": ""
+   },
+   {
+    "title": "SQLite from Python",
+    "body": "The sqlite3 module ships with Python, nothing to install. Use ? placeholders instead of pasting values into the text: it is safer and cleaner.",
+    "code": "import sqlite3\ncon = sqlite3.connect(\"shop.db\")\ncur = con.cursor()\ncur.execute(\"SELECT name, price FROM products WHERE price > ?\", (10,))\nprint(cur.fetchall())\ncon.close()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which SQL keyword filters rows?",
+    "options": [
+     "WHERE",
+     "DROP",
+     "JOIN",
+     "ORDER"
+    ],
+    "answer": 0,
+    "why": "WHERE keeps only matching rows."
+   },
+   {
+    "type": "mcq",
+    "q": "Which Python module opens SQLite databases?",
+    "options": [
+     "sqlite3",
+     "sqlbase",
+     "db_open",
+     "litepy"
+    ],
+    "answer": 0,
+    "why": "sqlite3 is built into Python."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: a table has 7 rows. What does SELECT COUNT(*) return?",
+    "answer": [
+     "7"
+    ],
+    "why": "COUNT(*) counts rows: 7."
+   },
+   {
+    "type": "tf",
+    "q": "Use ? placeholders instead of pasting values into SQL text.",
+    "answer": true,
+    "why": "It avoids mistakes and SQL injection."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "t8",
+  "icon": "tools",
+  "title": "Dashboards: Excel, Power BI, Tableau",
+  "summary": "Show your results to anyone.",
+  "lessons": [
+   {
+    "title": "Excel and Google Sheets",
+    "body": "Great for a quick look at small data: open the CSV, sort, filter, then Insert and PivotTable to summarise and add a chart. Also useful to double-check your Python results.",
+    "code": ""
+   },
+   {
+    "title": "Power BI Desktop and Tableau Public",
+    "body": "Power BI Desktop is free and runs on Windows: get it from the Microsoft Store or powerbi.microsoft.com. Home, Get data, Text/CSV, Load, then drag fields onto the canvas to build visuals. Tableau Public is free for Windows and Mac at public.tableau.com, but your published work is public.",
+    "code": ""
+   },
+   {
+    "title": "Choose the right chart",
+    "body": "Line chart for change over time. Bar chart to compare categories. Scatter plot for a relation between two numbers. Table when exact numbers matter. Python cleans and models, BI tools present to non-technical people.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Best chart to show change over time:",
+    "options": [
+     "Line chart",
+     "Pie chart",
+     "Table of names",
+     "Word cloud"
+    ],
+    "answer": 0,
+    "why": "Lines show trends clearly."
+   },
+   {
+    "type": "mcq",
+    "q": "Which tool is free but Windows-only?",
+    "options": [
+     "Power BI Desktop",
+     "Tableau Public",
+     "Excel Online",
+     "Colab"
+    ],
+    "answer": 0,
+    "why": "Power BI Desktop runs on Windows."
+   },
+   {
+    "type": "tf",
+    "q": "Work published on Tableau Public is visible to everyone.",
+    "answer": true,
+    "why": "Never publish private data there."
+   },
+   {
+    "type": "mcq",
+    "q": "Which feature summarises a table by categories in Excel?",
+    "options": [
+     "PivotTable",
+     "Spell check",
+     "Print preview",
+     "Macros only"
+    ],
+    "answer": 0,
+    "why": "PivotTable groups and sums quickly."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "t9",
+  "icon": "tools",
+  "title": "Project: your first dataset",
+  "summary": "Use every tool in one real project.",
+  "lessons": [
+   {
+    "title": "Prepare the workspace",
+    "body": "1. Create a free account on kaggle.com, open Datasets, pick a small CSV (for example student performance) and download it.\n2. Make a folder first-project and put the CSV inside.\n3. Open a terminal in that folder and run the commands.",
+    "code": "python -m venv env\nenv\\Scripts\\activate\npip install pandas matplotlib jupyterlab\njupyter lab"
+   },
+   {
+    "title": "Explore and clean",
+    "body": "Always look first: head shows rows, info shows types and missing values, describe gives statistics. Then remove duplicates and handle missing values.",
+    "code": "import pandas as pd\ndf = pd.read_csv(\"data.csv\")\ndf.head()\ndf.info()\ndf.describe()\ndf.isna().sum()\ndf = df.drop_duplicates()\ndf = df.dropna()"
+   },
+   {
+    "title": "Analyse and plot",
+    "body": "Group by a category and compute the mean, then draw it. Replace the column names with the ones in your file.",
+    "code": "import matplotlib.pyplot as plt\navg = df.groupby(\"category\")[\"score\"].mean()\nprint(avg)\navg.plot(kind=\"bar\")\nplt.title(\"Average score by category\")\nplt.show()"
+   },
+   {
+    "title": "Share it",
+    "body": "In a Markdown cell write three sentences: the question, what you found, and one limit of the data. Save the notebook, add a README.md, then push to GitHub as in the Git step. This is the first piece of your portfolio.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "First thing to do after loading a CSV:",
+    "options": [
+     "Look at it with head() and info()",
+     "Train a model",
+     "Delete columns",
+     "Publish it"
+    ],
+    "answer": 0,
+    "why": "Always inspect data before touching it."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: type the pandas expression that counts missing values per column (start with df).",
+    "answer": [
+     "df.isna().sum()",
+     "isna().sum()"
+    ],
+    "why": "df.isna().sum() counts the missing values."
+   },
+   {
+    "type": "mcq",
+    "q": "Which line draws a bar chart from the Series avg?",
+    "options": [
+     "avg.plot(kind=\"bar\")",
+     "avg.delete()",
+     "avg.install()",
+     "avg.push()"
+    ],
+    "answer": 0,
+    "why": "plot(kind=bar) draws bars."
+   },
+   {
+    "type": "tf",
+    "q": "A project is finished once the code runs, no explanation needed.",
+    "answer": false,
+    "why": "Conclusions and a README make it useful."
+   }
+  ],
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Your Toolkit"
+ },
+ {
+  "id": "d1",
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Python for Data",
+  "title": "NumPy arrays",
+  "icon": "data",
+  "summary": "Fast numeric arrays: the base of every data library.",
+  "lessons": [
+   {
+    "title": "Why NumPy?",
+    "body": "NumPy is the base library for numerical work in Python. Its ndarray holds elements of one single type (dtype) and is much faster than a normal list. The usual import is: import numpy as np.",
+    "code": "import numpy as np\na = np.array([3, 1, 4, 1, 5])\nprint(a.dtype)   # int64 on most systems\nprint(len(a))    # 5"
+   },
+   {
+    "title": "Shape and indexing",
+    "body": "shape gives the size of each dimension as a tuple. Indexing starts at 0. Use a[start:stop] for slices (stop is excluded) and m[row, col] for 2D arrays. A lone colon means \"all\".",
+    "code": "m = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(m.shape)   # (2, 3)\nprint(m[1, 2])   # 6\nprint(m[:, 0])   # [1 4]\nprint(a[1:4])    # [1 4 1]"
+   },
+   {
+    "title": "Vectorized operations",
+    "body": "Operations apply to every element at once, with no loop. A comparison creates a boolean mask that you can use to filter the array.",
+    "code": "print(a * 2)       # [ 6  2  8  2 10]\nmask = a > 2\nprint(mask)         # [ True False  True False  True]\nprint(a[mask])      # [3 4 5]"
+   },
+   {
+    "title": "Aggregations and axis",
+    "body": "sum, mean, min, max and std summarise an array. In 2D, axis=0 works down the columns and axis=1 across the rows. np.std uses ddof=0 (population standard deviation) by default.",
+    "code": "print(a.mean())          # 2.8\nprint(m.sum(axis=0))     # [5 7 9]\nprint(m.sum(axis=1))     # [ 6 15]"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which alias is the standard way to import NumPy?",
+    "answer": 0,
+    "why": "The convention is import numpy as np.",
+    "options": [
+     "np",
+     "num",
+     "npy",
+     "numpy_lib"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "m = np.array([[1,2,3],[4,5,6]]). What is m.shape?",
+    "answer": 1,
+    "why": "2 rows and 3 columns.",
+    "options": [
+     "(3, 2)",
+     "(2, 3)",
+     "(6,)",
+     "(2, 3, 1)"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: m = np.array([[1,2,3],[4,5,6]]). What does m[1, 2] return?",
+    "answer": [
+     "6"
+    ],
+    "why": "Row index 1 is the second row, column index 2 is the third value: 6."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: a = np.array([3,1,4,1,5]). What does a[a > 2].sum() return?",
+    "answer": [
+     "12"
+    ],
+    "why": "The mask keeps 3, 4, 5 and their sum is 12."
+   },
+   {
+    "type": "mcq",
+    "q": "For m above, what is m.sum(axis=0)?",
+    "answer": 0,
+    "why": "axis=0 adds down each column: 1+4, 2+5, 3+6.",
+    "options": [
+     "[5 7 9]",
+     "[ 6 15]",
+     "21",
+     "[1 2 3]"
+    ]
+   },
+   {
+    "type": "tf",
+    "q": "A NumPy array has one single dtype for all its elements.",
+    "answer": true,
+    "why": "Mixed values are converted to a common type."
+   },
+   {
+    "type": "tf",
+    "q": "np.std divides by n-1 by default.",
+    "answer": false,
+    "why": "The default is ddof=0, so it divides by n."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: what is np.array([3,1,4,1,5]).mean()?",
+    "answer": [
+     "2.8"
+    ],
+    "why": "14 / 5 = 2.8."
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Python for Data",
+  "title": "pandas: Series and DataFrame",
+  "icon": "data",
+  "summary": "Tables in Python: select, filter, sort, group.",
+  "lessons": [
+   {
+    "title": "Series and DataFrame",
+    "body": "A Series is one labelled column. A DataFrame is a table of columns that share the same row index. Start by looking at the data: head, shape, dtypes, info.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"name\": [\"Sara\", \"Omar\", \"Lina\"],\n  \"age\": [23, 31, 27],\n  \"city\": [\"Blida\", \"Algiers\", \"Oran\"]})\nprint(df.shape)   # (3, 3)\nprint(df.head())\ndf.info()"
+   },
+   {
+    "title": "Selecting data",
+    "body": "df[\"age\"] gives a Series, df[[\"name\",\"age\"]] gives a DataFrame. loc selects by labels, iloc selects by integer positions. A boolean condition filters rows.",
+    "code": "print(df.loc[0, \"name\"])   # Sara\nprint(df.iloc[1, 1])       # 31\nadults = df[df[\"age\"] > 25]\nprint(len(adults))         # 2"
+   },
+   {
+    "title": "New columns and sorting",
+    "body": "Assign a new column with df[\"col\"] = expression. sort_values returns a new sorted DataFrame; it does not change df unless you assign the result.",
+    "code": "df[\"age_next\"] = df[\"age\"] + 1\ndf2 = df.sort_values(\"age\", ascending=False)\nprint(df2[\"name\"].tolist())  # ['Omar', 'Lina', 'Sara']"
+   },
+   {
+    "title": "Summaries and groupby",
+    "body": "describe gives count, mean, std, min, quartiles and max of numeric columns. value_counts counts each distinct value. groupby splits the rows by a key, then you aggregate each group.",
+    "code": "print(df.describe())\nprint(df[\"city\"].value_counts())\nprint(df.groupby(\"city\")[\"age\"].mean())"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "df.shape returns:",
+    "answer": 1,
+    "why": "shape is a tuple (n_rows, n_columns).",
+    "options": [
+     "A list of column names",
+     "A tuple (rows, columns)",
+     "The number of cells only",
+     "A DataFrame"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: with the table above, what does df.iloc[1, 1] return?",
+    "answer": [
+     "31"
+    ],
+    "why": "Row position 1 is Omar and column position 1 is age: 31."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the difference between loc and iloc?",
+    "answer": 0,
+    "why": "loc is label-based and iloc is position-based.",
+    "options": [
+     "loc uses labels, iloc uses integer positions",
+     "loc is for columns, iloc is for rows",
+     "They are identical",
+     "iloc only works on Series"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: how many rows does df[df[\"age\"] > 25] have? (ages 23, 31, 27)",
+    "answer": [
+     "2"
+    ],
+    "why": "31 and 27 are above 25."
+   },
+   {
+    "type": "tf",
+    "q": "df[\"age\"] returns a Series.",
+    "answer": true,
+    "why": "A single bracket with one name gives a Series."
+   },
+   {
+    "type": "tf",
+    "q": "df.sort_values(\"age\") changes df in place by default.",
+    "answer": false,
+    "why": "It returns a new DataFrame unless you assign it or use inplace."
+   },
+   {
+    "type": "mcq",
+    "q": "Which method gives count, mean, std, min and max for numeric columns?",
+    "answer": 0,
+    "why": "describe() summarises numeric columns.",
+    "options": [
+     "describe()",
+     "info()",
+     "head()",
+     "shape"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "df[\"city\"].value_counts() returns:",
+    "answer": 0,
+    "why": "It counts each distinct value.",
+    "options": [
+     "The number of times each city appears",
+     "The longest city name",
+     "The mean of the cities",
+     "A sorted DataFrame of all columns"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Python for Data",
+  "title": "Reading and cleaning data",
+  "icon": "data",
+  "summary": "Load files, fix missing values, duplicates and outliers.",
+  "lessons": [
+   {
+    "title": "Reading and writing files",
+    "body": "pd.read_csv loads a CSV file; read_json and read_excel do the same for other formats. Useful options: sep, header, usecols, dtype, parse_dates. Save with to_csv, and pass index=False to avoid writing the index as a column.",
+    "code": "df = pd.read_csv(\"data.csv\", sep=\",\", parse_dates=[\"date\"])\ndf.to_csv(\"clean.csv\", index=False)"
+   },
+   {
+    "title": "Missing values",
+    "body": "Missing numbers appear as NaN. isna().sum() counts them per column. dropna() removes rows with a missing value; fillna(value) replaces them, for example with the mean or the median.",
+    "code": "s = pd.Series([4, None, 6])\nprint(s.isna().sum())        # 1\nprint(s.fillna(s.mean()))    # 4.0, 5.0, 6.0"
+   },
+   {
+    "title": "Duplicates and data types",
+    "body": "duplicated().sum() counts repeated rows and drop_duplicates() removes them. Fix types with astype, pd.to_numeric(errors=\"coerce\") (bad values become NaN) and pd.to_datetime. Clean text with the .str methods.",
+    "code": "s = pd.Series([\"12\", \"x\", \"30\"])\nprint(pd.to_numeric(s, errors=\"coerce\"))  # 12.0, NaN, 30.0\nnames = pd.Series([\"  sara \", \"OMAR\"])\nprint(names.str.strip().str.title().tolist())  # ['Sara', 'Omar']"
+   },
+   {
+    "title": "Outliers and validation",
+    "body": "The IQR rule: IQR = Q3 - Q1. A value is an outlier if it is below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR. Validate ranges with conditions. Combine conditions with & and | and wrap each one in parentheses.",
+    "code": "q1, q3 = df[\"age\"].quantile([0.25, 0.75])\niqr = q3 - q1\nok = df[(df[\"age\"] >= q1 - 1.5*iqr) & (df[\"age\"] <= q3 + 1.5*iqr)]"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which function reads a CSV file into a DataFrame?",
+    "answer": 1,
+    "why": "pd.read_csv is the standard one.",
+    "options": [
+     "pd.open_csv",
+     "pd.read_csv",
+     "pd.load_table_csv",
+     "pd.csv()"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: s = pd.Series([4, None, 6]). What does s.isna().sum() return?",
+    "answer": [
+     "1"
+    ],
+    "why": "There is exactly one missing value."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: s = pd.Series([4, None, 6]). What value replaces the NaN in s.fillna(s.mean())?",
+    "answer": [
+     "5",
+     "5.0"
+    ],
+    "why": "The mean ignores NaN: (4 + 6) / 2 = 5."
+   },
+   {
+    "type": "tf",
+    "q": "dropna() removes rows that contain a missing value by default.",
+    "answer": true,
+    "why": "The default removes any row with at least one NaN."
+   },
+   {
+    "type": "mcq",
+    "q": "Which call turns \"12\", \"x\", \"30\" into 12, NaN, 30?",
+    "answer": 0,
+    "why": "errors=\"coerce\" turns invalid values into NaN.",
+    "options": [
+     "pd.to_numeric(s, errors=\"coerce\")",
+     "s.astype(int)",
+     "s.fillna(0)",
+     "s.str.title()"
+    ]
+   },
+   {
+    "type": "tf",
+    "q": "to_csv writes the index as a column unless you pass index=False.",
+    "answer": true,
+    "why": "That is why index=False is common."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: Q1 = 10 and Q3 = 20. What is the upper outlier fence Q3 + 1.5 x IQR?",
+    "answer": [
+     "35"
+    ],
+    "why": "IQR = 10, so 20 + 1.5 x 10 = 35."
+   },
+   {
+    "type": "mcq",
+    "q": "How do you combine two conditions when filtering a DataFrame?",
+    "answer": 1,
+    "why": "Use & or | with parentheses around each condition.",
+    "options": [
+     "(a > 1) and (b < 5)",
+     "(a > 1) & (b < 5)",
+     "(a > 1) && (b < 5)",
+     "a > 1 + b < 5"
+    ]
+   }
+  ]
+ }
+]

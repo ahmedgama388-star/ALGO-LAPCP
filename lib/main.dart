@@ -12,14 +12,14 @@ const gold = Color(0xFFE3B964);
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final progress = await Progress.load();
-  final courses = await loadCourses();
-  runApp(App(progress: progress, courses: courses));
+  uiLang = progress.lang; // sets the UI language before the first frame
+  runApp(App(progress: progress, en: await loadCourses('en'), ar: await loadCourses('ar')));
 }
 
 class App extends StatelessWidget {
   final Progress progress;
-  final List<Course> courses;
-  const App({super.key, required this.progress, required this.courses});
+  final List<Course> en, ar;
+  const App({super.key, required this.progress, required this.en, required this.ar});
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -37,7 +37,9 @@ class App extends StatelessWidget {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
           appBarTheme: const AppBarTheme(backgroundColor: navy, elevation: 0),
         ),
-        home: Home(progress: progress, courses: courses),
+        builder: (context, child) => Directionality(
+            textDirection: isAr ? TextDirection.rtl : TextDirection.ltr, child: child!),
+        home: Home(progress: progress, en: en, ar: ar),
       );
 }
 
@@ -55,15 +57,17 @@ IconData iconFor(String k) => const {
 
 class Home extends StatelessWidget {
   final Progress progress;
-  final List<Course> courses;
-  const Home({super.key, required this.progress, required this.courses});
+  final List<Course> en, ar;
+  const Home({super.key, required this.progress, required this.en, required this.ar});
 
   @override
   Widget build(BuildContext context) {
-    final ids = courses.map((c) => c.id).toList();
     return ListenableBuilder(
       listenable: progress,
-      builder: (context, _) => Scaffold(
+      builder: (context, _) {
+        final courses = progress.lang == 'ar' ? ar : en;
+        final ids = courses.map((c) => c.id).toList();
+        return Scaffold(
         appBar: AppBar(
           title: Row(children: [
             Image.asset('assets/icon.png', width: 32, height: 32),
@@ -71,8 +75,13 @@ class Home extends StatelessWidget {
             const Text('ALGO/LAPCP', style: TextStyle(fontWeight: FontWeight.w700)),
           ]),
           actions: [
+            if (forcedLang.isEmpty) TextButton(
+              onPressed: () => progress.setLang(progress.lang == 'ar' ? 'en' : 'ar'),
+              child: Text(progress.lang == 'ar' ? 'EN' : 'عربي',
+                  style: const TextStyle(color: cyan, fontWeight: FontWeight.w700)),
+            ),
             IconButton(
-              tooltip: 'About',
+              tooltip: t('About'),
               icon: const Icon(Icons.info_outline),
               onPressed: () => showAboutDialog(
                   context: context,
@@ -80,17 +89,17 @@ class Home extends StatelessWidget {
                   children: const [Text('Developer: Ahmed AZIBI\nENSH - BLIDA')]),
             ),
             IconButton(
-              tooltip: 'Reset progress',
+              tooltip: t('Reset progress'),
               icon: const Icon(Icons.restart_alt),
               onPressed: () async {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (c) => AlertDialog(
-                    title: const Text('Reset all progress?'),
-                    content: const Text('Scores, XP and streak will be erased.'),
+                    title: Text(t('Reset all progress?')),
+                    content: Text(t('Scores, XP and streak will be erased.')),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-                      TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Reset')),
+                      TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('Cancel'))),
+                      TextButton(onPressed: () => Navigator.pop(c, true), child: Text(t('Reset'))),
                     ],
                   ),
                 );
@@ -117,14 +126,14 @@ class Home extends StatelessWidget {
                 const SizedBox(width: 20),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('${ids.where(progress.passed).length} of ${ids.length} steps passed',
+                    Text(isAr ? '${ids.where(progress.passed).length} من ${ids.length} خطوة مكتملة' : '${ids.where(progress.passed).length} of ${ids.length} steps passed',
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                     const SizedBox(height: 10),
                     Row(children: [
                       const Icon(Icons.bolt, color: gold, size: 20),
                       Text(' ${progress.xp} XP   '),
                       const Icon(Icons.local_fire_department, color: Colors.orangeAccent, size: 20),
-                      Text(' ${progress.streak} day streak'),
+                      Text(isAr ? ' ${progress.streak} يوم متتالٍ' : ' ${progress.streak} day streak'),
                     ]),
                   ]),
                 ),
@@ -133,11 +142,17 @@ class Home extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           for (var i = 0; i < courses.length; i++) ...[
+            if (i == 0 || courses[i].stage != courses[i - 1].stage)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 24, 4, 0),
+                child: Text(courses[i].stage,
+                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: cyan)),
+              ),
             if (i == 0 || courses[i].module != courses[i - 1].module)
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
                 child: Text(courses[i].module,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: gold)),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: gold)),
               ),
             _StepTile(
               index: i,
@@ -154,29 +169,30 @@ class Home extends StatelessWidget {
                       builder: (_) => CourseScreen(course: courses[i], progress: progress))),
             ),
           ],
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(4, 20, 4, 8),
-            child: Text('Next goals',
+            child: Text(t('Next goals'),
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: gold)),
           ),
-          const Card(
+          Card(
             child: ListTile(
               leading: Icon(Icons.workspace_premium, color: cyan),
-              title: Text('Python Institute certification'),
-              subtitle: Text('Finish the Python step, then practise for the exam.'),
+              title: Text(t('Python Institute certification')),
+              subtitle: Text(t('Finish the Python step, then practise for the exam.')),
             ),
           ),
           const SizedBox(height: 10),
-          const Card(
+          Card(
             child: ListTile(
               leading: Icon(Icons.workspace_premium, color: cyan),
-              title: Text('IBM Data Science Certificate'),
-              subtitle: Text('Statistics and Python are the base for this path.'),
+              title: Text(t('IBM Data Science Certificate')),
+              subtitle: Text(t('Statistics and Python are the base for this path.')),
             ),
           ),
           const SizedBox(height: 24),
         ]),
-      ),
+      );
+      },
     );
   }
 }
@@ -204,19 +220,19 @@ class _StepTile extends StatelessWidget {
             onTap: open
                 ? onTap
                 : () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text('Score $passMark% on the previous exam to unlock this step.'))),
+                    content: Text(isAr ? 'احصل على $passMark% في امتحان الخطوة السابقة لفتح هذه الخطوة.' : 'Score $passMark% on the previous exam to unlock this step.'))),
             leading: CircleAvatar(
               backgroundColor: passed ? gold : navy,
               child: Icon(open ? iconFor(course.icon) : Icons.lock_outline,
                   color: passed ? navy : cyan),
             ),
-            title: Text('Step ${index + 1}: ${course.title}',
+            title: Text(isAr ? 'الخطوة ${index + 1}: ${course.title}' : 'Step ${index + 1}: ${course.title}',
                 style: const TextStyle(fontWeight: FontWeight.w600)),
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(open
-                  ? (best > 0 ? '${course.summary}  Best: $best%' : course.summary)
-                  : 'Locked'),
+                  ? (best > 0 ? '${course.summary}  ${isAr ? 'الأفضل' : 'Best'}: $best%' : course.summary)
+                  : t('Locked')),
             ),
             trailing: passed ? const Icon(Icons.verified, color: gold) : const Icon(Icons.chevron_right),
           ),

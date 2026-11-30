@@ -38,9 +38,12 @@ class _CourseScreenState extends State<CourseScreen> {
             controller: _ctrl,
             itemCount: pages,
             onPageChanged: (i) => setState(() => _page = i),
-            itemBuilder: (_, i) => i < c.lessons.length
-                ? _LessonPage(lesson: c.lessons[i], n: i + 1, of: c.lessons.length)
-                : _ExamGate(course: c, progress: widget.progress),
+            itemBuilder: (_, i) => Directionality(
+              textDirection: c.rtl ? TextDirection.rtl : TextDirection.ltr,
+              child: i < c.lessons.length
+                  ? _LessonPage(lesson: c.lessons[i], n: i + 1, of: c.lessons.length)
+                  : _ExamGate(course: c, progress: widget.progress),
+            ),
           ),
         ),
         Padding(
@@ -52,7 +55,7 @@ class _CourseScreenState extends State<CourseScreen> {
                   : () => _ctrl.previousPage(
                       duration: const Duration(milliseconds: 250), curve: Curves.easeOut),
               icon: const Icon(Icons.arrow_back),
-              label: const Text('Back'),
+              label: Text(t('Back')),
             ),
             Text('${_page + 1} / $pages'),
             TextButton.icon(
@@ -61,7 +64,7 @@ class _CourseScreenState extends State<CourseScreen> {
                   : () => _ctrl.nextPage(
                       duration: const Duration(milliseconds: 250), curve: Curves.easeOut),
               icon: const Icon(Icons.arrow_forward),
-              label: const Text('Next'),
+              label: Text(t('Next')),
             ),
           ]),
         ),
@@ -77,7 +80,7 @@ class _LessonPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(20), children: [
-        Text('Lesson $n of $of', style: const TextStyle(color: cyan)),
+        Text(isAr ? 'الدرس $n من $of' : 'Lesson $n of $of', style: const TextStyle(color: cyan)),
         const SizedBox(height: 6),
         Text(lesson.title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
         const SizedBox(height: 14),
@@ -91,8 +94,12 @@ class _LessonPage extends StatelessWidget {
                 color: const Color(0xFF071427),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: gold.withOpacity(.5))),
-            child: SelectableText(lesson.code,
-                style: const TextStyle(fontFamily: 'monospace', fontSize: 15, height: 1.5, color: gold)),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: SelectableText(lesson.code,
+                  textAlign: TextAlign.left,
+                  style: const TextStyle(fontFamily: 'monospace', fontSize: 15, height: 1.5, color: gold)),
+            ),
           ),
         ],
       ]);
@@ -113,16 +120,17 @@ class _ExamGate extends StatelessWidget {
               Icon(progress.passed(course.id) ? Icons.verified : Icons.quiz_outlined,
                   size: 72, color: gold),
               const SizedBox(height: 14),
-              Text(progress.passed(course.id) ? 'Step passed' : 'Ready for the exam?',
+              Text(progress.passed(course.id) ? t('Step passed') : t('Ready for the exam?'),
                   style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               Text(
-                  '${course.questions.length} questions: true/false, multiple choice and exercises.\n'
-                  'Score $passMark% to unlock the next step.',
+                  isAr
+                      ? '${course.questions.length > examSize ? examSize : course.questions.length} أسئلة: صح/خطأ واختيار من متعدد وتمارين.\nاحصل على $passMark% لفتح الخطوة التالية.'
+                      : '${course.questions.length > examSize ? examSize : course.questions.length} questions: true/false, multiple choice and exercises.\nScore $passMark% to unlock the next step.',
                   textAlign: TextAlign.center),
               if (progress.best(course.id) > 0) ...[
                 const SizedBox(height: 8),
-                Text('Best score: ${progress.best(course.id)}%'),
+                Text(isAr ? 'أفضل نتيجة: ${progress.best(course.id)}%' : 'Best score: ${progress.best(course.id)}%'),
               ],
               const SizedBox(height: 22),
               FilledButton.icon(
@@ -131,7 +139,7 @@ class _ExamGate extends StatelessWidget {
                     MaterialPageRoute(
                         builder: (_) => ExamScreen(course: course, progress: progress))),
                 icon: const Icon(Icons.play_arrow),
-                label: Text(progress.best(course.id) > 0 ? 'Retake exam' : 'Start exam'),
+                label: Text(progress.best(course.id) > 0 ? t('Retake exam') : t('Start exam')),
               ),
               const SizedBox(height: 10),
               OutlinedButton.icon(
@@ -140,7 +148,7 @@ class _ExamGate extends StatelessWidget {
                     MaterialPageRoute(
                         builder: (_) => PdfScreen(title: course.title, asset: course.pdf))),
                 icon: const Icon(Icons.picture_as_pdf_outlined),
-                label: const Text('Open course PDF'),
+                label: Text(t('Open course PDF')),
               ),
             ]),
           ),
@@ -165,7 +173,8 @@ class ExamScreen extends StatefulWidget {
 }
 
 class _ExamScreenState extends State<ExamScreen> {
-  late final List<Question> _qs = [...widget.course.questions]..shuffle();
+  late List<Question> _qs = _draw();
+  List<Question> _draw() => ([...widget.course.questions]..shuffle()).take(examSize).toList();
   final _text = TextEditingController();
   final List<Question> _wrong = [];
   int _i = 0, _correct = 0;
@@ -209,7 +218,7 @@ class _ExamScreenState extends State<ExamScreen> {
   }
 
   void _retry() => setState(() {
-        _qs.shuffle();
+        _qs = _draw();
         _i = 0;
         _correct = 0;
         _wrong.clear();
@@ -221,13 +230,17 @@ class _ExamScreenState extends State<ExamScreen> {
 
   @override
   Widget build(BuildContext context) =>
-      Scaffold(appBar: AppBar(title: const Text('Exam')), body: _done ? _result() : _question());
+      Scaffold(
+          appBar: AppBar(title: Text(t('Exam'))),
+          body: Directionality(
+              textDirection: widget.course.rtl ? TextDirection.rtl : TextDirection.ltr,
+              child: _done ? _result() : _question()));
 
   Widget _question() => ListView(padding: const EdgeInsets.all(20), children: [
         LinearProgressIndicator(
             value: (_i + (_checked ? 1 : 0)) / _qs.length, color: cyan, backgroundColor: panel),
         const SizedBox(height: 18),
-        Text('Question ${_i + 1} of ${_qs.length}', style: const TextStyle(color: cyan)),
+        Text(isAr ? 'السؤال ${_i + 1} من ${_qs.length}' : 'Question ${_i + 1} of ${_qs.length}', style: const TextStyle(color: cyan)),
         const SizedBox(height: 8),
         Text(q.text,
             style: TextStyle(
@@ -236,16 +249,16 @@ class _ExamScreenState extends State<ExamScreen> {
                 fontFamily: q.text.contains('\n') ? 'monospace' : null)),
         const SizedBox(height: 20),
         if (q.type == 'tf') ...[
-          _choice('True', true),
-          _choice('False', false),
+          _choice(t('True'), true),
+          _choice(t('False'), false),
         ] else if (q.type == 'mcq')
           for (var k = 0; k < q.options.length; k++) _choice(q.options[k], k)
         else
           TextField(
             controller: _text,
             enabled: !_checked,
-            decoration: const InputDecoration(
-                border: OutlineInputBorder(), labelText: 'Your answer'),
+            decoration: InputDecoration(
+                border: const OutlineInputBorder(), labelText: t('Your answer')),
             onSubmitted: (_) => _submit(),
           ),
         const SizedBox(height: 16),
@@ -255,7 +268,7 @@ class _ExamScreenState extends State<ExamScreen> {
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(_ok ? 'Correct' : 'Not quite',
+                Text(_ok ? t('Correct') : t('Not quite'),
                     style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                 const SizedBox(height: 6),
                 Text(q.why),
@@ -265,7 +278,7 @@ class _ExamScreenState extends State<ExamScreen> {
         const SizedBox(height: 16),
         FilledButton(
           onPressed: _checked ? _next : _submit,
-          child: Text(_checked ? (_i == _qs.length - 1 ? 'Finish' : 'Next question') : 'Check answer'),
+          child: Text(_checked ? (_i == _qs.length - 1 ? t('Finish') : t('Next question')) : t('Check answer')),
         ),
       ]);
 
@@ -303,14 +316,14 @@ class _ExamScreenState extends State<ExamScreen> {
       Text('$pct%',
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w800)),
-      Text(pass ? 'Step passed. The next one is unlocked.' : 'You need $passMark% to pass. Review and retry.',
+      Text(isAr ? (pass ? 'تم اجتياز الخطوة. الخطوة التالية مفتوحة.' : 'تحتاج $passMark% للنجاح. راجع وأعد المحاولة.') : (pass ? 'Step passed. The next one is unlocked.' : 'You need $passMark% to pass. Review and retry.'),
           textAlign: TextAlign.center),
       const SizedBox(height: 8),
-      Text('$_correct of ${_qs.length} correct   +$_gained XP',
+      Text(isAr ? '$_correct من ${_qs.length} صحيحة   +$_gained XP' : '$_correct of ${_qs.length} correct   +$_gained XP',
           textAlign: TextAlign.center, style: const TextStyle(color: gold)),
       if (_wrong.isNotEmpty) ...[
         const SizedBox(height: 24),
-        const Text('To review', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        Text(t('To review'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
         for (final w in _wrong)
           Card(
             child: Padding(
@@ -324,9 +337,9 @@ class _ExamScreenState extends State<ExamScreen> {
           ),
       ],
       const SizedBox(height: 20),
-      FilledButton(onPressed: _retry, child: const Text('Retry exam')),
+      FilledButton(onPressed: _retry, child: Text(t('Retry exam'))),
       const SizedBox(height: 8),
-      OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('Back to course')),
+      OutlinedButton(onPressed: () => Navigator.pop(context), child: Text(t('Back to course'))),
     ]);
   }
 }

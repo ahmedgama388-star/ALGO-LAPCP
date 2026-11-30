@@ -67,7 +67,8 @@
     "why": "A is written on lines 1 and 3, so 2 times."
    }
   ],
-  "module": "Algorithms"
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "c2",
@@ -139,7 +140,8 @@
     "why": "Write displays, Read gets input."
    }
   ],
-  "module": "Algorithms"
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "c3",
@@ -209,7 +211,8 @@
     "why": "OR needs only one side True."
    }
   ],
-  "module": "Algorithms"
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "c4",
@@ -281,7 +284,8 @@
     "why": "For fits a known number of repetitions."
    }
   ],
-  "module": "Algorithms"
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "c5",
@@ -353,7 +357,8 @@
     "why": "The size is known, so For fits."
    }
   ],
-  "module": "Algorithms"
+  "module": "Algorithms",
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "c6",
@@ -417,7 +422,8 @@
     "answer": 1,
     "why": "By reference shares the real variable."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "p1",
@@ -487,7 +493,8 @@
     "answer": false,
     "why": "C is case-sensitive."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "p2",
@@ -557,7 +564,8 @@
     "answer": false,
     "why": "cin >> a works without &."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "p3",
@@ -623,7 +631,8 @@
     "answer": false,
     "why": "Types are dynamic."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s1",
@@ -680,7 +689,8 @@
     "answer": 1,
     "why": "Ordered categories are ordinal."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s2",
@@ -741,7 +751,8 @@
     "answer": 2,
     "why": "0.25 x 360 = 90 degrees."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s3",
@@ -804,7 +815,8 @@
     "answer": true,
     "why": "The median resists outliers."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s4",
@@ -859,7 +871,8 @@
     "answer": false,
     "why": "It is an average of squares, so never negative."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s5",
@@ -918,7 +931,8 @@
     ],
     "why": "2 x 3 + 1 = 7."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s6",
@@ -981,7 +995,8 @@
     "answer": true,
     "why": "There is exactly one way to choose nothing."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s7",
@@ -1044,7 +1059,8 @@
     "answer": false,
     "why": "Probabilities stay between 0 and 1."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s8",
@@ -1101,7 +1117,8 @@
     ],
     "why": "50 + 1.96 x 2 = 53.92."
    }
-  ]
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
  },
  {
   "id": "s9",
@@ -1165,6 +1182,324 @@
     "q": "Not rejecting H0 proves that H0 is true.",
     "answer": false,
     "why": "It only means the data are not strong enough against it."
+   }
+  ],
+  "stage": "Stage 1 · Warm-up (basics)"
+ },
+ {
+  "id": "d1",
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Python for Data",
+  "title": "NumPy arrays",
+  "icon": "data",
+  "summary": "Fast numeric arrays: the base of every data library.",
+  "lessons": [
+   {
+    "title": "Why NumPy?",
+    "body": "NumPy is the base library for numerical work in Python. Its ndarray holds elements of one single type (dtype) and is much faster than a normal list. The usual import is: import numpy as np.",
+    "code": "import numpy as np\na = np.array([3, 1, 4, 1, 5])\nprint(a.dtype)   # int64 on most systems\nprint(len(a))    # 5"
+   },
+   {
+    "title": "Shape and indexing",
+    "body": "shape gives the size of each dimension as a tuple. Indexing starts at 0. Use a[start:stop] for slices (stop is excluded) and m[row, col] for 2D arrays. A lone colon means \"all\".",
+    "code": "m = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(m.shape)   # (2, 3)\nprint(m[1, 2])   # 6\nprint(m[:, 0])   # [1 4]\nprint(a[1:4])    # [1 4 1]"
+   },
+   {
+    "title": "Vectorized operations",
+    "body": "Operations apply to every element at once, with no loop. A comparison creates a boolean mask that you can use to filter the array.",
+    "code": "print(a * 2)       # [ 6  2  8  2 10]\nmask = a > 2\nprint(mask)         # [ True False  True False  True]\nprint(a[mask])      # [3 4 5]"
+   },
+   {
+    "title": "Aggregations and axis",
+    "body": "sum, mean, min, max and std summarise an array. In 2D, axis=0 works down the columns and axis=1 across the rows. np.std uses ddof=0 (population standard deviation) by default.",
+    "code": "print(a.mean())          # 2.8\nprint(m.sum(axis=0))     # [5 7 9]\nprint(m.sum(axis=1))     # [ 6 15]"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which alias is the standard way to import NumPy?",
+    "answer": 0,
+    "why": "The convention is import numpy as np.",
+    "options": [
+     "np",
+     "num",
+     "npy",
+     "numpy_lib"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "m = np.array([[1,2,3],[4,5,6]]). What is m.shape?",
+    "answer": 1,
+    "why": "2 rows and 3 columns.",
+    "options": [
+     "(3, 2)",
+     "(2, 3)",
+     "(6,)",
+     "(2, 3, 1)"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: m = np.array([[1,2,3],[4,5,6]]). What does m[1, 2] return?",
+    "answer": [
+     "6"
+    ],
+    "why": "Row index 1 is the second row, column index 2 is the third value: 6."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: a = np.array([3,1,4,1,5]). What does a[a > 2].sum() return?",
+    "answer": [
+     "12"
+    ],
+    "why": "The mask keeps 3, 4, 5 and their sum is 12."
+   },
+   {
+    "type": "mcq",
+    "q": "For m above, what is m.sum(axis=0)?",
+    "answer": 0,
+    "why": "axis=0 adds down each column: 1+4, 2+5, 3+6.",
+    "options": [
+     "[5 7 9]",
+     "[ 6 15]",
+     "21",
+     "[1 2 3]"
+    ]
+   },
+   {
+    "type": "tf",
+    "q": "A NumPy array has one single dtype for all its elements.",
+    "answer": true,
+    "why": "Mixed values are converted to a common type."
+   },
+   {
+    "type": "tf",
+    "q": "np.std divides by n-1 by default.",
+    "answer": false,
+    "why": "The default is ddof=0, so it divides by n."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: what is np.array([3,1,4,1,5]).mean()?",
+    "answer": [
+     "2.8"
+    ],
+    "why": "14 / 5 = 2.8."
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Python for Data",
+  "title": "pandas: Series and DataFrame",
+  "icon": "data",
+  "summary": "Tables in Python: select, filter, sort, group.",
+  "lessons": [
+   {
+    "title": "Series and DataFrame",
+    "body": "A Series is one labelled column. A DataFrame is a table of columns that share the same row index. Start by looking at the data: head, shape, dtypes, info.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"name\": [\"Sara\", \"Omar\", \"Lina\"],\n  \"age\": [23, 31, 27],\n  \"city\": [\"Blida\", \"Algiers\", \"Oran\"]})\nprint(df.shape)   # (3, 3)\nprint(df.head())\ndf.info()"
+   },
+   {
+    "title": "Selecting data",
+    "body": "df[\"age\"] gives a Series, df[[\"name\",\"age\"]] gives a DataFrame. loc selects by labels, iloc selects by integer positions. A boolean condition filters rows.",
+    "code": "print(df.loc[0, \"name\"])   # Sara\nprint(df.iloc[1, 1])       # 31\nadults = df[df[\"age\"] > 25]\nprint(len(adults))         # 2"
+   },
+   {
+    "title": "New columns and sorting",
+    "body": "Assign a new column with df[\"col\"] = expression. sort_values returns a new sorted DataFrame; it does not change df unless you assign the result.",
+    "code": "df[\"age_next\"] = df[\"age\"] + 1\ndf2 = df.sort_values(\"age\", ascending=False)\nprint(df2[\"name\"].tolist())  # ['Omar', 'Lina', 'Sara']"
+   },
+   {
+    "title": "Summaries and groupby",
+    "body": "describe gives count, mean, std, min, quartiles and max of numeric columns. value_counts counts each distinct value. groupby splits the rows by a key, then you aggregate each group.",
+    "code": "print(df.describe())\nprint(df[\"city\"].value_counts())\nprint(df.groupby(\"city\")[\"age\"].mean())"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "df.shape returns:",
+    "answer": 1,
+    "why": "shape is a tuple (n_rows, n_columns).",
+    "options": [
+     "A list of column names",
+     "A tuple (rows, columns)",
+     "The number of cells only",
+     "A DataFrame"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: with the table above, what does df.iloc[1, 1] return?",
+    "answer": [
+     "31"
+    ],
+    "why": "Row position 1 is Omar and column position 1 is age: 31."
+   },
+   {
+    "type": "mcq",
+    "q": "What is the difference between loc and iloc?",
+    "answer": 0,
+    "why": "loc is label-based and iloc is position-based.",
+    "options": [
+     "loc uses labels, iloc uses integer positions",
+     "loc is for columns, iloc is for rows",
+     "They are identical",
+     "iloc only works on Series"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: how many rows does df[df[\"age\"] > 25] have? (ages 23, 31, 27)",
+    "answer": [
+     "2"
+    ],
+    "why": "31 and 27 are above 25."
+   },
+   {
+    "type": "tf",
+    "q": "df[\"age\"] returns a Series.",
+    "answer": true,
+    "why": "A single bracket with one name gives a Series."
+   },
+   {
+    "type": "tf",
+    "q": "df.sort_values(\"age\") changes df in place by default.",
+    "answer": false,
+    "why": "It returns a new DataFrame unless you assign it or use inplace."
+   },
+   {
+    "type": "mcq",
+    "q": "Which method gives count, mean, std, min and max for numeric columns?",
+    "answer": 0,
+    "why": "describe() summarises numeric columns.",
+    "options": [
+     "describe()",
+     "info()",
+     "head()",
+     "shape"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "df[\"city\"].value_counts() returns:",
+    "answer": 0,
+    "why": "It counts each distinct value.",
+    "options": [
+     "The number of times each city appears",
+     "The longest city name",
+     "The mean of the cities",
+     "A sorted DataFrame of all columns"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "stage": "Stage 2 · Data Analyst Track",
+  "module": "Python for Data",
+  "title": "Reading and cleaning data",
+  "icon": "data",
+  "summary": "Load files, fix missing values, duplicates and outliers.",
+  "lessons": [
+   {
+    "title": "Reading and writing files",
+    "body": "pd.read_csv loads a CSV file; read_json and read_excel do the same for other formats. Useful options: sep, header, usecols, dtype, parse_dates. Save with to_csv, and pass index=False to avoid writing the index as a column.",
+    "code": "df = pd.read_csv(\"data.csv\", sep=\",\", parse_dates=[\"date\"])\ndf.to_csv(\"clean.csv\", index=False)"
+   },
+   {
+    "title": "Missing values",
+    "body": "Missing numbers appear as NaN. isna().sum() counts them per column. dropna() removes rows with a missing value; fillna(value) replaces them, for example with the mean or the median.",
+    "code": "s = pd.Series([4, None, 6])\nprint(s.isna().sum())        # 1\nprint(s.fillna(s.mean()))    # 4.0, 5.0, 6.0"
+   },
+   {
+    "title": "Duplicates and data types",
+    "body": "duplicated().sum() counts repeated rows and drop_duplicates() removes them. Fix types with astype, pd.to_numeric(errors=\"coerce\") (bad values become NaN) and pd.to_datetime. Clean text with the .str methods.",
+    "code": "s = pd.Series([\"12\", \"x\", \"30\"])\nprint(pd.to_numeric(s, errors=\"coerce\"))  # 12.0, NaN, 30.0\nnames = pd.Series([\"  sara \", \"OMAR\"])\nprint(names.str.strip().str.title().tolist())  # ['Sara', 'Omar']"
+   },
+   {
+    "title": "Outliers and validation",
+    "body": "The IQR rule: IQR = Q3 - Q1. A value is an outlier if it is below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR. Validate ranges with conditions. Combine conditions with & and | and wrap each one in parentheses.",
+    "code": "q1, q3 = df[\"age\"].quantile([0.25, 0.75])\niqr = q3 - q1\nok = df[(df[\"age\"] >= q1 - 1.5*iqr) & (df[\"age\"] <= q3 + 1.5*iqr)]"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Which function reads a CSV file into a DataFrame?",
+    "answer": 1,
+    "why": "pd.read_csv is the standard one.",
+    "options": [
+     "pd.open_csv",
+     "pd.read_csv",
+     "pd.load_table_csv",
+     "pd.csv()"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: s = pd.Series([4, None, 6]). What does s.isna().sum() return?",
+    "answer": [
+     "1"
+    ],
+    "why": "There is exactly one missing value."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: s = pd.Series([4, None, 6]). What value replaces the NaN in s.fillna(s.mean())?",
+    "answer": [
+     "5",
+     "5.0"
+    ],
+    "why": "The mean ignores NaN: (4 + 6) / 2 = 5."
+   },
+   {
+    "type": "tf",
+    "q": "dropna() removes rows that contain a missing value by default.",
+    "answer": true,
+    "why": "The default removes any row with at least one NaN."
+   },
+   {
+    "type": "mcq",
+    "q": "Which call turns \"12\", \"x\", \"30\" into 12, NaN, 30?",
+    "answer": 0,
+    "why": "errors=\"coerce\" turns invalid values into NaN.",
+    "options": [
+     "pd.to_numeric(s, errors=\"coerce\")",
+     "s.astype(int)",
+     "s.fillna(0)",
+     "s.str.title()"
+    ]
+   },
+   {
+    "type": "tf",
+    "q": "to_csv writes the index as a column unless you pass index=False.",
+    "answer": true,
+    "why": "That is why index=False is common."
+   },
+   {
+    "type": "fill",
+    "q": "Exercise: Q1 = 10 and Q3 = 20. What is the upper outlier fence Q3 + 1.5 x IQR?",
+    "answer": [
+     "35"
+    ],
+    "why": "IQR = 10, so 20 + 1.5 x 10 = 35."
+   },
+   {
+    "type": "mcq",
+    "q": "How do you combine two conditions when filtering a DataFrame?",
+    "answer": 1,
+    "why": "Use & or | with parentheses around each condition.",
+    "options": [
+     "(a > 1) and (b < 5)",
+     "(a > 1) & (b < 5)",
+     "(a > 1) && (b < 5)",
+     "a > 1 + b < 5"
+    ]
    }
   ]
  }

@@ -1,0 +1,930 @@
+[
+ {
+  "id": "t1",
+  "icon": "tools",
+  "title": "تعرّف على صندوق أدوات عالم البيانات",
+  "summary": "أي أداة لأي مهمة.",
+  "lessons": [
+   {
+    "title": "الصورة الكبيرة",
+    "body": "يعمل عالم البيانات في دورة: جلب البيانات، تنظيفها (cleaning)، استكشافها (exploration)، بناء نموذج (modeling)، ثم عرض النتائج. لكل مرحلة أداة. لا تحتاج كل الأدوات من اليوم الأول: ابدأ بـ Colab أو Jupyter وأضف الباقي تدريجياً.",
+    "code": ""
+   },
+   {
+    "title": "الأدوات ووظيفة كل واحدة",
+    "body": "Python: اللغة. Jupyter وColab: دفاتر (notebooks) يجتمع فيها الكود والنتائج والملاحظات. VS Code: محرر كامل للمشاريع الأكبر. Git وGitHub: حفظ النسخ ومشاركة عملك. SQL وSQLite: تخزين الجداول والاستعلام عنها. Excel: نظرة سريعة على بيانات صغيرة. Power BI وTableau: لوحات المعلومات (dashboards). Kaggle: بيانات مجانية.",
+    "code": ""
+   },
+   {
+    "title": "ترتيب عملنا",
+    "body": "Colab، ثم تثبيت Python، ثم Jupyter وVS Code وGit وGitHub وSQLite ولوحات المعلومات، وأخيراً مشروع كامل يستعمل كل شيء.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "أي أداة تشغّل Python في المتصفح دون تثبيت؟",
+    "options": [
+     "Google Colab",
+     "Git",
+     "SQLite",
+     "Power BI"
+    ],
+    "answer": 0,
+    "why": "Colab يعمل داخل المتصفح."
+   },
+   {
+    "type": "mcq",
+    "q": "أي ثنائي يحفظ نسخ المشروع ويشاركها عبر الإنترنت؟",
+    "options": [
+     "Excel and Tableau",
+     "Git and GitHub",
+     "pip and venv",
+     "Kaggle and Colab"
+    ],
+    "answer": 1,
+    "why": "Git يتتبع النسخ وGitHub يستضيفها على الإنترنت."
+   },
+   {
+    "type": "tf",
+    "q": "يجب تثبيت كل الأدوات قبل كتابة أول سطر Python.",
+    "answer": false,
+    "why": "ابدأ بـ Colab: لا شيء لتثبيته."
+   },
+   {
+    "type": "mcq",
+    "q": "الدفتر (notebook) ملف يجمع:",
+    "options": [
+     "الكود والنتائج والملاحظات",
+     "الصور فقط",
+     "قواعد البيانات فقط",
+     "المعادلات فقط"
+    ],
+    "answer": 0,
+    "why": "لهذا تناسب الدفاتر عمل البيانات."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "t2",
+  "icon": "tools",
+  "title": "Google Colab: برمجة في دقيقتين",
+  "summary": "بدون أي تثبيت.",
+  "lessons": [
+   {
+    "title": "افتح Colab",
+    "body": "1. افتح colab.research.google.com في المتصفح.\n2. سجّل الدخول بحساب Google.\n3. اضغط New notebook.",
+    "code": ""
+   },
+   {
+    "title": "الخلايا (Cells)",
+    "body": "الدفتر مكوّن من خلايا. خلية الكود تشغّل Python: اضغط Shift+Enter لتشغيلها. خلية النص للملاحظات: زر + Text. القائمة Runtime ثم Run all تشغّل كل شيء.",
+    "code": "print(\"Hello, data!\")\n2 + 3"
+   },
+   {
+    "title": "حمّل بياناتك",
+    "body": "اضغط أيقونة المجلد على اليسار، ارفع ملف CSV، ثم اقرأه بـ pandas. الملفات المرفوعة تختفي عند انتهاء الجلسة، لذا احفظ الدفتر في Drive عبر File ثم Save.",
+    "code": "import pandas as pd\ndf = pd.read_csv(\"data.csv\")\ndf.head()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "اختصار تشغيل خلية:",
+    "options": [
+     "Shift+Enter",
+     "Ctrl+Z",
+     "Alt+F4",
+     "Tab"
+    ],
+    "answer": 0,
+    "why": "Shift+Enter يشغّل الخلية."
+   },
+   {
+    "type": "tf",
+    "q": "الملفات المرفوعة إلى جلسة Colab تبقى للأبد.",
+    "answer": false,
+    "why": "تختفي عند انتهاء الجلسة."
+   },
+   {
+    "type": "mcq",
+    "q": "أي مكتبة تقرأ ملف CSV هنا؟",
+    "options": [
+     "pandas",
+     "sqlite3",
+     "git",
+     "venv"
+    ],
+    "answer": 0,
+    "why": "الدالة pd.read_csv من pandas."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: اكتب الدالة التي تعرض أول 5 صفوف من df (مع الأقواس).",
+    "answer": [
+     "head()",
+     "df.head()"
+    ],
+    "why": "df.head() تعرض أول 5 صفوف."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "t3",
+  "icon": "tools",
+  "title": "ثبّت Python على حاسوبك",
+  "summary": "Python وpip والبيئات الافتراضية.",
+  "lessons": [
+   {
+    "title": "التحميل والتثبيت",
+    "body": "1. اذهب إلى python.org/downloads واضغط زر Download Python.\n2. شغّل المثبّت. في Windows فعّل خيار Add python.exe to PATH أسفل الشاشة الأولى.\n3. اضغط Install Now وانتظر ظهور Setup was successful.",
+    "code": ""
+   },
+   {
+    "title": "تحقق أنه يعمل",
+    "body": "افتح Command Prompt (في Windows) أو Terminal (في Mac/Linux) واكتب الأوامر. ظهور رقم الإصدار يعني النجاح. إذا ظهر not recognized أعد التثبيت وفعّل PATH.",
+    "code": "python --version\npip --version"
+   },
+   {
+    "title": "المكتبات والبيئات الافتراضية",
+    "body": "pip يثبّت المكتبات. البيئة الافتراضية (virtual environment) تفصل مكتبات كل مشروع عن غيره وتتجنب تعارض الإصدارات.",
+    "code": "pip install numpy pandas matplotlib\npython -m venv env\nenv\\Scripts\\activate        (Windows)\nsource env/bin/activate     (Mac/Linux)"
+   },
+   {
+    "title": "بديل: Anaconda",
+    "body": "حمّل Anaconda Distribution من anaconda.com. يثبّت Python وJupyter وpandas وNumPy وغيرها دفعة واحدة. حجمه كبير (عدة GB) لكنه مفيد إذا واجهت مشاكل مع pip.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "أي خيار يجب تفعيله في مثبّت Windows؟",
+    "options": [
+     "Add python.exe to PATH",
+     "Install for gaming",
+     "Disable pip",
+     "Remove old files"
+    ],
+    "answer": 0,
+    "why": "PATH يتيح للطرفية إيجاد python."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: اكتب الأمر الذي يعرض إصدار Python.",
+    "answer": [
+     "python --version",
+     "python -v"
+    ],
+    "why": "python --version يطبع الإصدار."
+   },
+   {
+    "type": "mcq",
+    "q": "pip يُستعمل من أجل:",
+    "options": [
+     "تثبيت المكتبات",
+     "رسم المخططات",
+     "تعديل الصور",
+     "فتح Excel"
+    ],
+    "answer": 0,
+    "why": "pip يحمّل الحزم ويثبّتها."
+   },
+   {
+    "type": "tf",
+    "q": "البيئة الافتراضية تفصل مكتبات مشروع عن بقية المشاريع.",
+    "answer": true,
+    "why": "هذا يمنع تعارض الإصدارات."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "t4",
+  "icon": "tools",
+  "title": "Jupyter: دفتر البيانات",
+  "summary": "ثبّته وشغّله واستعمله جيداً.",
+  "lessons": [
+   {
+    "title": "التثبيت والتشغيل",
+    "body": "JupyterLab هو الواجهة الحديثة. ثبّته بـ pip ثم شغّله: يفتح المتصفح على عنوان محلي. دفتر Jupyter الكلاسيكي يعمل بالطريقة نفسها بالأمر jupyter notebook.",
+    "code": "pip install jupyterlab\njupyter lab"
+   },
+   {
+    "title": "العمل داخل الدفتر",
+    "body": "اضغط Python 3 تحت Notebook لإنشاء ملف. استعمل خلايا الكود لـ Python وخلايا Markdown للعناوين والملاحظات. شغّل بـ Shift+Enter. احفظ بـ Ctrl+S: امتداد الملف .ipynb.",
+    "code": ""
+   },
+   {
+    "title": "عادات جيدة",
+    "body": "فكرة واحدة في كل خلية. اشرح بعناوين Markdown. قبل المشاركة اختر Kernel ثم Restart and Run All لتتأكد أن الدفتر يعمل من الأعلى إلى الأسفل. ضع ملفات البيانات في المجلد نفسه.",
+    "code": "import pandas as pd\ndf = pd.read_csv(\"sales.csv\")\ndf.describe()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "fill",
+    "q": "تمرين: اكتب الأمر الذي يشغّل JupyterLab.",
+    "answer": [
+     "jupyter lab",
+     "jupyter-lab"
+    ],
+    "why": "jupyter lab يشغّله."
+   },
+   {
+    "type": "mcq",
+    "q": "ملف دفتر Jupyter ينتهي بـ:",
+    "options": [
+     ".ipynb",
+     ".exe",
+     ".docx",
+     ".png"
+    ],
+    "answer": 0,
+    "why": "ipynb اختصار لدفتر Python التفاعلي."
+   },
+   {
+    "type": "tf",
+    "q": "Restart and Run All يتحقق أن الدفتر يعمل من الأعلى إلى الأسفل.",
+    "answer": true,
+    "why": "يزيل الحالة المخفية من التشغيلات القديمة."
+   },
+   {
+    "type": "mcq",
+    "q": "خلية Markdown تُستعمل من أجل:",
+    "options": [
+     "العناوين والملاحظات",
+     "تشغيل Python",
+     "تثبيت pip",
+     "حذف البيانات"
+    ],
+    "answer": 0,
+    "why": "Markdown يحمل نصاً منسقاً."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "t5",
+  "icon": "tools",
+  "title": "VS Code لمشاريع البيانات",
+  "summary": "محرر حقيقي للأعمال الأكبر.",
+  "lessons": [
+   {
+    "title": "التثبيت",
+    "body": "اذهب إلى code.visualstudio.com، اضغط Download، شغّل المثبّت بالخيارات الافتراضية ثم افتح VS Code.",
+    "code": ""
+   },
+   {
+    "title": "الإضافات (Extensions)",
+    "body": "اضغط أيقونة Extensions (أربعة مربعات) على اليسار. ابحث عن Python وJupyter وثبّتهما، كلاهما من Microsoft.",
+    "code": ""
+   },
+   {
+    "title": "افتح مشروعاً وشغّل الكود",
+    "body": "File ثم Open Folder. اضغط Ctrl+Shift+P واكتب Python: Select Interpreter واختر بيئتك. أنشئ analysis.py وشغّله بزر التشغيل. الملف المنتهي بـ .ipynb يُفتح كدفتر. الطرفية المدمجة تُفتح بـ Ctrl+backtick.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "أي إضافة تضيف دعم Python؟",
+    "options": [
+     "Python (Microsoft)",
+     "Paint",
+     "Snake",
+     "Notes"
+    ],
+    "answer": 0,
+    "why": "تعطي التشغيل والتصحيح والإكمال التلقائي."
+   },
+   {
+    "type": "mcq",
+    "q": "أي اختصار يفتح لوحة الأوامر؟",
+    "options": [
+     "Ctrl+Shift+P",
+     "Ctrl+Q",
+     "Alt+Tab",
+     "F1+F2"
+    ],
+    "answer": 0,
+    "why": "تتيح لك كتابة أي أمر."
+   },
+   {
+    "type": "tf",
+    "q": "يستطيع VS Code فتح دفاتر .ipynb بإضافة Jupyter.",
+    "answer": true,
+    "why": "يمكنك تشغيل الخلايا داخل المحرر."
+   },
+   {
+    "type": "mcq",
+    "q": "لماذا نختار المفسّر (interpreter)؟",
+    "options": [
+     "ليعرف VS Code أي Python ومكتبات يشغّل",
+     "لتغيير المظهر",
+     "لطباعة الملف",
+     "لإعادة تسمية المجلد"
+    ],
+    "answer": 0,
+    "why": "لكل بيئة مكتباتها الخاصة."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "t6",
+  "icon": "tools",
+  "title": "Git وGitHub: الحفظ والمشاركة",
+  "summary": "التحكم في نسخ مشاريعك.",
+  "lessons": [
+   {
+    "title": "ثبّت Git وتعرّف على GitHub",
+    "body": "حمّل Git من git-scm.com وثبّته بالخيارات الافتراضية ثم تحقق منه. GitHub موقع يخزّن مشاريع Git على الإنترنت: أنشئ حساباً مجانياً في github.com.",
+    "code": "git --version"
+   },
+   {
+    "title": "أول commit",
+    "body": "الأمر git add يحدد ما سيُحفظ، والأمر git commit يحفظ لقطة (snapshot) مع رسالة.",
+    "code": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit init\ngit add .\ngit commit -m \"first version\""
+   },
+   {
+    "title": "النشر على GitHub",
+    "body": "في github.com اضغط New repository واتركه فارغاً. انسخ عنوانه ثم اربط وارفع. أضف ملف README.md يشرح مشروعك: هو واجهة عرضك.",
+    "code": "git branch -M main\ngit remote add origin https://github.com/USER/REPO.git\ngit push -u origin main"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "ماذا يفعل git add . ؟",
+    "options": [
+     "يجهّز كل التغييرات للحفظ",
+     "يحذف المشروع",
+     "يرفع إلى GitHub",
+     "يثبّت Python"
+    ],
+    "answer": 0,
+    "why": "يضع الملفات في منطقة التجهيز للـ commit القادم."
+   },
+   {
+    "type": "mcq",
+    "q": "أي أمر يحفظ لقطة؟",
+    "options": [
+     "git commit",
+     "git view",
+     "git open",
+     "git copy"
+    ],
+    "answer": 0,
+    "why": "commit يسجّل اللقطة."
+   },
+   {
+    "type": "tf",
+    "q": "Git وGitHub شيء واحد.",
+    "answer": false,
+    "why": "Git أداة على حاسوبك، وGitHub موقع."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: اكتب الأمر (كلمتان) الذي يرسل الـ commits إلى GitHub.",
+    "answer": [
+     "git push"
+    ],
+    "why": "git push يرفع الـ commits."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "t7",
+  "icon": "tools",
+  "title": "قواعد البيانات: SQL وSQLite",
+  "summary": "اطرح أسئلة على الجداول.",
+  "lessons": [
+   {
+    "title": "لماذا SQL",
+    "body": "قواعد البيانات تخزّن البيانات في جداول. لغة SQL تطرح الأسئلة: SELECT تختار الأعمدة وWHERE تصفّي الصفوف وGROUP BY تجمّعها.",
+    "code": "SELECT city, COUNT(*)\nFROM customers\nWHERE age > 18\nGROUP BY city;"
+   },
+   {
+    "title": "برنامج DB Browser for SQLite",
+    "body": "حمّله مجاناً من sqlitebrowser.org وثبّته. اختر New Database واحفظ الملف ثم Create Table. تبويب Browse Data يعرض الصفوف وتبويب Execute SQL ينفذ الاستعلامات. اضغط Ctrl+S لحفظ التغييرات.",
+    "code": ""
+   },
+   {
+    "title": "SQLite من Python",
+    "body": "وحدة sqlite3 تأتي مع Python ولا تحتاج تثبيتاً. استعمل العلامة ? بدل لصق القيم في النص: أكثر أماناً ووضوحاً.",
+    "code": "import sqlite3\ncon = sqlite3.connect(\"shop.db\")\ncur = con.cursor()\ncur.execute(\"SELECT name, price FROM products WHERE price > ?\", (10,))\nprint(cur.fetchall())\ncon.close()"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "أي كلمة SQL تصفّي الصفوف؟",
+    "options": [
+     "WHERE",
+     "DROP",
+     "JOIN",
+     "ORDER"
+    ],
+    "answer": 0,
+    "why": "WHERE تُبقي الصفوف المطابقة فقط."
+   },
+   {
+    "type": "mcq",
+    "q": "أي وحدة Python تفتح قواعد SQLite؟",
+    "options": [
+     "sqlite3",
+     "sqlbase",
+     "db_open",
+     "litepy"
+    ],
+    "answer": 0,
+    "why": "sqlite3 مدمجة في Python."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: جدول فيه 7 صفوف. ماذا يعيد SELECT COUNT(*) ؟",
+    "answer": [
+     "7"
+    ],
+    "why": "COUNT(*) يعدّ الصفوف: 7."
+   },
+   {
+    "type": "tf",
+    "q": "استعمل ? بدل لصق القيم في نص SQL.",
+    "answer": true,
+    "why": "يتجنب الأخطاء وحقن SQL."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "t8",
+  "icon": "tools",
+  "title": "لوحات المعلومات: Excel وPower BI وTableau",
+  "summary": "اعرض نتائجك لأي شخص.",
+  "lessons": [
+   {
+    "title": "Excel وGoogle Sheets",
+    "body": "ممتازان لنظرة سريعة على بيانات صغيرة: افتح CSV وافرز وصفِّ ثم Insert وPivotTable للتلخيص وأضف مخططاً. مفيدان أيضاً لمراجعة نتائج Python.",
+    "code": ""
+   },
+   {
+    "title": "Power BI Desktop وTableau Public",
+    "body": "Power BI Desktop مجاني ويعمل على Windows: حمّله من Microsoft Store أو powerbi.microsoft.com. Home ثم Get data ثم Text/CSV ثم Load، ثم اسحب الحقول على اللوحة لبناء المخططات. Tableau Public مجاني لـ Windows وMac في public.tableau.com لكن أعمالك المنشورة تكون عامة.",
+    "code": ""
+   },
+   {
+    "title": "اختر المخطط المناسب",
+    "body": "مخطط خطي لتغيّر الزمن. أعمدة لمقارنة الفئات. مبعثر (scatter) للعلاقة بين رقمين. جدول عندما تهم الأرقام الدقيقة. Python ينظف ويبني النماذج وأدوات BI تعرض لغير التقنيين.",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "أفضل مخطط لإظهار التغير عبر الزمن:",
+    "options": [
+     "مخطط خطي",
+     "مخطط دائري",
+     "جدول أسماء",
+     "سحابة كلمات"
+    ],
+    "answer": 0,
+    "why": "الخطوط تُظهر الاتجاهات بوضوح."
+   },
+   {
+    "type": "mcq",
+    "q": "أي أداة مجانية لكن لـ Windows فقط؟",
+    "options": [
+     "Power BI Desktop",
+     "Tableau Public",
+     "Excel Online",
+     "Colab"
+    ],
+    "answer": 0,
+    "why": "Power BI Desktop يعمل على Windows."
+   },
+   {
+    "type": "tf",
+    "q": "الأعمال المنشورة على Tableau Public يراها الجميع.",
+    "answer": true,
+    "why": "لا تنشر بيانات خاصة هناك."
+   },
+   {
+    "type": "mcq",
+    "q": "أي ميزة تلخّص جدولاً حسب الفئات في Excel؟",
+    "options": [
+     "PivotTable",
+     "Spell check",
+     "Print preview",
+     "Macros only"
+    ],
+    "answer": 0,
+    "why": "PivotTable تجمّع وتجمع بسرعة."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "t9",
+  "icon": "tools",
+  "title": "مشروع: أول مجموعة بيانات",
+  "summary": "استعمل كل الأدوات في مشروع واحد حقيقي.",
+  "lessons": [
+   {
+    "title": "جهّز مساحة العمل",
+    "body": "1. أنشئ حساباً مجانياً في kaggle.com وافتح Datasets واختر ملف CSV صغيراً (مثلاً أداء الطلاب) وحمّله.\n2. أنشئ مجلداً first-project وضع الملف داخله.\n3. افتح طرفية في المجلد ونفّذ الأوامر.",
+    "code": "python -m venv env\nenv\\Scripts\\activate\npip install pandas matplotlib jupyterlab\njupyter lab"
+   },
+   {
+    "title": "استكشف ونظّف",
+    "body": "انظر دائماً أولاً: head تعرض الصفوف وinfo تعرض الأنواع والقيم المفقودة وdescribe تعطي الإحصاءات. ثم احذف المكررات وعالج القيم المفقودة.",
+    "code": "import pandas as pd\ndf = pd.read_csv(\"data.csv\")\ndf.head()\ndf.info()\ndf.describe()\ndf.isna().sum()\ndf = df.drop_duplicates()\ndf = df.dropna()"
+   },
+   {
+    "title": "حلّل وارسم",
+    "body": "جمّع حسب فئة واحسب المتوسط ثم ارسمه. استبدل أسماء الأعمدة بما في ملفك.",
+    "code": "import matplotlib.pyplot as plt\navg = df.groupby(\"category\")[\"score\"].mean()\nprint(avg)\navg.plot(kind=\"bar\")\nplt.title(\"Average score by category\")\nplt.show()"
+   },
+   {
+    "title": "شاركه",
+    "body": "في خلية Markdown اكتب ثلاث جمل: السؤال وما وجدته وحدّاً واحداً للبيانات. احفظ الدفتر وأضف README.md ثم ارفع إلى GitHub كما في خطوة Git. هذه أول قطعة في ملف أعمالك (portfolio).",
+    "code": ""
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "أول شيء بعد تحميل CSV:",
+    "options": [
+     "انظر إليه بـ head() وinfo()",
+     "درّب نموذجاً",
+     "احذف أعمدة",
+     "انشره"
+    ],
+    "answer": 0,
+    "why": "افحص البيانات دائماً قبل أي تعديل."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: اكتب تعبير pandas الذي يعدّ القيم المفقودة لكل عمود (ابدأ بـ df).",
+    "answer": [
+     "df.isna().sum()",
+     "isna().sum()"
+    ],
+    "why": "df.isna().sum() تعدّ القيم المفقودة."
+   },
+   {
+    "type": "mcq",
+    "q": "أي سطر يرسم أعمدة من السلسلة avg؟",
+    "options": [
+     "avg.plot(kind=\"bar\")",
+     "avg.delete()",
+     "avg.install()",
+     "avg.push()"
+    ],
+    "answer": 0,
+    "why": "plot(kind=bar) ترسم أعمدة."
+   },
+   {
+    "type": "tf",
+    "q": "المشروع ينتهي بمجرد أن يعمل الكود دون شرح.",
+    "answer": false,
+    "why": "الخلاصة وملف README يجعلانه مفيداً."
+   }
+  ],
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "صندوق الأدوات"
+ },
+ {
+  "id": "d1",
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "بايثون للبيانات",
+  "title": "مصفوفات NumPy",
+  "icon": "data",
+  "summary": "المصفوفات العددية السريعة: أساس كل مكتبات البيانات.",
+  "lessons": [
+   {
+    "title": "لماذا NumPy؟",
+    "body": "NumPy هي المكتبة الأساسية للحسابات العددية في Python. الـ ndarray تحمل نوعاً واحداً من البيانات (dtype) وهي أسرع بكثير من الـ list العادية. الاستيراد المعتاد: import numpy as np.",
+    "code": "import numpy as np\na = np.array([3, 1, 4, 1, 5])\nprint(a.dtype)   # int64 on most systems\nprint(len(a))    # 5"
+   },
+   {
+    "title": "الشكل والفهرسة (Shape & Indexing)",
+    "body": "الـ shape تعطي حجم كل بُعد على شكل tuple. الفهرسة (indexing) تبدأ من 0. نستعمل a[start:stop] للقطع (slicing) والعنصر stop مستبعد، و m[row, col] للمصفوفات ثنائية الأبعاد. النقطتان : وحدهما تعنيان \"الكل\".",
+    "code": "m = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(m.shape)   # (2, 3)\nprint(m[1, 2])   # 6\nprint(m[:, 0])   # [1 4]\nprint(a[1:4])    # [1 4 1]"
+   },
+   {
+    "title": "العمليات الشعاعية (Vectorization)",
+    "body": "العمليات تُطبَّق على كل العناصر دفعة واحدة بدون حلقة (loop). المقارنة تنتج قناعاً منطقياً (boolean mask) نستعمله لتصفية المصفوفة.",
+    "code": "print(a * 2)       # [ 6  2  8  2 10]\nmask = a > 2\nprint(mask)         # [ True False  True False  True]\nprint(a[mask])      # [3 4 5]"
+   },
+   {
+    "title": "التجميعات والمحور (Aggregations & axis)",
+    "body": "الدوال sum وmean وmin وmax وstd تلخّص المصفوفة. في 2D: axis=0 يعمل على الأعمدة (من الأعلى للأسفل) و axis=1 يعمل على الأسطر. الدالة np.std تستعمل ddof=0 (الانحراف المعياري للمجتمع population) افتراضياً.",
+    "code": "print(a.mean())          # 2.8\nprint(m.sum(axis=0))     # [5 7 9]\nprint(m.sum(axis=1))     # [ 6 15]"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "ما هو الاسم المستعار المعتاد عند استيراد NumPy؟",
+    "answer": 0,
+    "why": "العُرف هو import numpy as np.",
+    "options": [
+     "np",
+     "num",
+     "npy",
+     "numpy_lib"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "m = np.array([[1,2,3],[4,5,6]]). ما قيمة m.shape؟",
+    "answer": 1,
+    "why": "سطران و3 أعمدة.",
+    "options": [
+     "(3, 2)",
+     "(2, 3)",
+     "(6,)",
+     "(2, 3, 1)"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: m = np.array([[1,2,3],[4,5,6]]). ماذا يعيد m[1, 2]؟",
+    "answer": [
+     "6"
+    ],
+    "why": "السطر رقم 1 هو الثاني والعمود رقم 2 هو الثالث: القيمة 6."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: a = np.array([3,1,4,1,5]). ماذا يعيد a[a > 2].sum()؟",
+    "answer": [
+     "12"
+    ],
+    "why": "القناع يُبقي 3 و4 و5 ومجموعها 12."
+   },
+   {
+    "type": "mcq",
+    "q": "بالنسبة لـ m أعلاه، ما هو m.sum(axis=0)؟",
+    "answer": 0,
+    "why": "axis=0 يجمع كل عمود: 1+4 و2+5 و3+6.",
+    "options": [
+     "[5 7 9]",
+     "[ 6 15]",
+     "21",
+     "[1 2 3]"
+    ]
+   },
+   {
+    "type": "tf",
+    "q": "مصفوفة NumPy لها نوع بيانات (dtype) واحد لكل عناصرها.",
+    "answer": true,
+    "why": "القيم المختلطة تُحوَّل إلى نوع مشترك."
+   },
+   {
+    "type": "tf",
+    "q": "الدالة np.std تقسم على n-1 افتراضياً.",
+    "answer": false,
+    "why": "القيمة الافتراضية ddof=0 أي تقسم على n."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: ما قيمة np.array([3,1,4,1,5]).mean()؟",
+    "answer": [
+     "2.8"
+    ],
+    "why": "14 / 5 = 2.8."
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "بايثون للبيانات",
+  "title": "pandas: ‏Series و DataFrame",
+  "icon": "data",
+  "summary": "الجداول في Python: اختيار وتصفية وترتيب وتجميع.",
+  "lessons": [
+   {
+    "title": "‏Series و DataFrame",
+    "body": "الـ Series هي عمود واحد له فهرس (index). الـ DataFrame جدول من أعمدة تتشارك نفس فهرس الأسطر. نبدأ دائماً بفحص البيانات: head وshape وdtypes وinfo.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n  \"name\": [\"Sara\", \"Omar\", \"Lina\"],\n  \"age\": [23, 31, 27],\n  \"city\": [\"Blida\", \"Algiers\", \"Oran\"]})\nprint(df.shape)   # (3, 3)\nprint(df.head())\ndf.info()"
+   },
+   {
+    "title": "اختيار البيانات (Selecting)",
+    "body": "df[\"age\"] تعطي Series و df[[\"name\",\"age\"]] تعطي DataFrame. الدالة loc تختار بالتسميات (labels) و iloc تختار بالمواقع الرقمية (positions). الشرط المنطقي يصفّي الأسطر.",
+    "code": "print(df.loc[0, \"name\"])   # Sara\nprint(df.iloc[1, 1])       # 31\nadults = df[df[\"age\"] > 25]\nprint(len(adults))         # 2"
+   },
+   {
+    "title": "أعمدة جديدة والترتيب",
+    "body": "لإنشاء عمود جديد: df[\"col\"] = expression. الدالة sort_values تعيد DataFrame مرتباً جديداً ولا تغيّر df إلا إذا أسندنا النتيجة.",
+    "code": "df[\"age_next\"] = df[\"age\"] + 1\ndf2 = df.sort_values(\"age\", ascending=False)\nprint(df2[\"name\"].tolist())  # ['Omar', 'Lina', 'Sara']"
+   },
+   {
+    "title": "الملخصات و groupby",
+    "body": "الدالة describe تعطي count وmean وstd وmin والربيعيات وmax للأعمدة الرقمية. و value_counts تعدّ كل قيمة مختلفة. و groupby تقسم الأسطر حسب مفتاح ثم نجمّع كل مجموعة.",
+    "code": "print(df.describe())\nprint(df[\"city\"].value_counts())\nprint(df.groupby(\"city\")[\"age\"].mean())"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "ماذا تعيد df.shape؟",
+    "answer": 1,
+    "why": "الـ shape هي tuple على شكل (عدد الأسطر، عدد الأعمدة).",
+    "options": [
+     "قائمة أسماء الأعمدة",
+     "tuple على شكل (أسطر، أعمدة)",
+     "عدد الخلايا فقط",
+     "DataFrame"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: بالجدول أعلاه، ماذا تعيد df.iloc[1, 1]؟",
+    "answer": [
+     "31"
+    ],
+    "why": "السطر رقم 1 هو Omar والعمود رقم 1 هو age: القيمة 31."
+   },
+   {
+    "type": "mcq",
+    "q": "ما الفرق بين loc و iloc؟",
+    "answer": 0,
+    "why": "loc تعتمد على التسميات (labels) و iloc تعتمد على المواقع الرقمية.",
+    "options": [
+     "loc بالتسميات و iloc بالمواقع الرقمية",
+     "loc للأعمدة و iloc للأسطر",
+     "هما متطابقتان",
+     "iloc تعمل على Series فقط"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: كم سطراً في df[df[\"age\"] > 25]؟ (الأعمار 23 و31 و27)",
+    "answer": [
+     "2"
+    ],
+    "why": "31 و27 أكبر من 25."
+   },
+   {
+    "type": "tf",
+    "q": "التعبير df[\"age\"] يعيد Series.",
+    "answer": true,
+    "why": "قوسان مربعان واحد باسم واحد يعطيان Series."
+   },
+   {
+    "type": "tf",
+    "q": "الدالة df.sort_values(\"age\") تغيّر df نفسه افتراضياً.",
+    "answer": false,
+    "why": "تعيد DataFrame جديداً إلا إذا أسندنا النتيجة."
+   },
+   {
+    "type": "mcq",
+    "q": "أي دالة تعطي count وmean وstd وmin وmax للأعمدة الرقمية؟",
+    "answer": 0,
+    "why": "describe() تلخّص الأعمدة الرقمية.",
+    "options": [
+     "describe()",
+     "info()",
+     "head()",
+     "shape"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "ماذا تعيد df[\"city\"].value_counts()؟",
+    "answer": 0,
+    "why": "تعدّ كل قيمة مختلفة في العمود.",
+    "options": [
+     "عدد مرات ظهور كل مدينة",
+     "أطول اسم مدينة",
+     "متوسط المدن",
+     "DataFrame مرتب لكل الأعمدة"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "stage": "المرحلة 2 · مسار محلل البيانات",
+  "module": "بايثون للبيانات",
+  "title": "قراءة البيانات وتنظيفها",
+  "icon": "data",
+  "summary": "تحميل الملفات ومعالجة القيم المفقودة والمكررة والشاذة.",
+  "lessons": [
+   {
+    "title": "قراءة الملفات وكتابتها",
+    "body": "الدالة pd.read_csv تحمّل ملف CSV و read_json وread_excel لباقي الصيغ. خيارات مفيدة: sep وheader وusecols وdtype وparse_dates. للحفظ نستعمل to_csv مع index=False حتى لا يُكتب الفهرس كعمود.",
+    "code": "df = pd.read_csv(\"data.csv\", sep=\",\", parse_dates=[\"date\"])\ndf.to_csv(\"clean.csv\", index=False)"
+   },
+   {
+    "title": "القيم المفقودة (Missing values)",
+    "body": "القيم المفقودة تظهر على شكل NaN. الأمر isna().sum() يعدّها لكل عمود. الدالة dropna() تحذف الأسطر التي فيها قيمة مفقودة و fillna(value) تعوّضها مثلاً بالمتوسط mean أو الوسيط median.",
+    "code": "s = pd.Series([4, None, 6])\nprint(s.isna().sum())        # 1\nprint(s.fillna(s.mean()))    # 4.0, 5.0, 6.0"
+   },
+   {
+    "title": "التكرارات وأنواع البيانات",
+    "body": "الدالة duplicated().sum() تعدّ الأسطر المكررة و drop_duplicates() تحذفها. نصلح الأنواع بـ astype و pd.to_numeric(errors=\"coerce\") (القيم الخاطئة تصبح NaN) و pd.to_datetime. وننظّف النصوص بدوال .str.",
+    "code": "s = pd.Series([\"12\", \"x\", \"30\"])\nprint(pd.to_numeric(s, errors=\"coerce\"))  # 12.0, NaN, 30.0\nnames = pd.Series([\"  sara \", \"OMAR\"])\nprint(names.str.strip().str.title().tolist())  # ['Sara', 'Omar']"
+   },
+   {
+    "title": "القيم الشاذة والتحقق (Outliers & validation)",
+    "body": "قاعدة IQR: ‏IQR = Q3 - Q1. القيمة شاذة (outlier) إذا كانت أقل من Q1 - 1.5 x IQR أو أكبر من Q3 + 1.5 x IQR. نتحقق من المجالات بالشروط، وندمج الشروط بـ & و | مع وضع كل شرط بين قوسين.",
+    "code": "q1, q3 = df[\"age\"].quantile([0.25, 0.75])\niqr = q3 - q1\nok = df[(df[\"age\"] >= q1 - 1.5*iqr) & (df[\"age\"] <= q3 + 1.5*iqr)]"
+   }
+  ],
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "أي دالة تقرأ ملف CSV إلى DataFrame؟",
+    "answer": 1,
+    "why": "الدالة المعتمدة هي pd.read_csv.",
+    "options": [
+     "pd.open_csv",
+     "pd.read_csv",
+     "pd.load_table_csv",
+     "pd.csv()"
+    ]
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: s = pd.Series([4, None, 6]). ماذا تعيد s.isna().sum()؟",
+    "answer": [
+     "1"
+    ],
+    "why": "توجد قيمة مفقودة واحدة فقط."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: s = pd.Series([4, None, 6]). ما القيمة التي تعوّض NaN في s.fillna(s.mean())؟",
+    "answer": [
+     "5",
+     "5.0"
+    ],
+    "why": "المتوسط يتجاهل NaN: ‏(4 + 6) / 2 = 5."
+   },
+   {
+    "type": "tf",
+    "q": "الدالة dropna() تحذف الأسطر التي فيها قيمة مفقودة افتراضياً.",
+    "answer": true,
+    "why": "الافتراضي هو حذف أي سطر فيه NaN واحدة على الأقل."
+   },
+   {
+    "type": "mcq",
+    "q": "أي استدعاء يحوّل \"12\" و\"x\" و\"30\" إلى 12 وNaN و30؟",
+    "answer": 0,
+    "why": "الخيار errors=\"coerce\" يحوّل القيم غير الصالحة إلى NaN.",
+    "options": [
+     "pd.to_numeric(s, errors=\"coerce\")",
+     "s.astype(int)",
+     "s.fillna(0)",
+     "s.str.title()"
+    ]
+   },
+   {
+    "type": "tf",
+    "q": "الدالة to_csv تكتب الفهرس كعمود إلا إذا مررنا index=False.",
+    "answer": true,
+    "why": "لهذا يشيع استعمال index=False."
+   },
+   {
+    "type": "fill",
+    "q": "تمرين: Q1 = 10 و Q3 = 20. ما هو الحد الأعلى للقيم الشاذة Q3 + 1.5 x IQR؟",
+    "answer": [
+     "35"
+    ],
+    "why": "‏IQR = 10 إذن 20 + 1.5 x 10 = 35."
+   },
+   {
+    "type": "mcq",
+    "q": "كيف ندمج شرطين عند تصفية DataFrame؟",
+    "answer": 1,
+    "why": "نستعمل & أو | مع قوسين حول كل شرط.",
+    "options": [
+     "(a > 1) and (b < 5)",
+     "(a > 1) & (b < 5)",
+     "(a > 1) && (b < 5)",
+     "a > 1 + b < 5"
+    ]
+   }
+  ]
+ }
+]

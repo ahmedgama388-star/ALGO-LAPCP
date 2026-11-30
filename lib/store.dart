@@ -1,13 +1,25 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'models.dart';
 
 const passMark = 70; // % needed to unlock the next step
+const examSize = 8; // questions drawn from the bank for each exam
 
 class Progress extends ChangeNotifier {
   final SharedPreferences _p;
   Progress(this._p);
 
   static Future<Progress> load() async => Progress(await SharedPreferences.getInstance());
+
+  String get lang {
+    final l = forcedLang.isNotEmpty ? forcedLang : (_p.getString('lang') ?? 'en');
+    uiLang = l;
+    return l;
+  }
+  Future<void> setLang(String l) async {
+    await _p.setString('lang', l);
+    notifyListeners();
+  }
 
   int get xp => _p.getInt('xp') ?? 0;
   int get streak => _p.getInt('streak') ?? 0;
